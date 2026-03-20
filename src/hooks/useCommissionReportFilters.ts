@@ -53,15 +53,15 @@ export function useCommissionReportFilters() {
 
       // Process and deduplicate the data
       const uniqueProductTypes = [...new Set(
-        productTypesData?.map(item => item.category).filter(Boolean) || []
+        (productTypesData?.map(item => item.category).filter((value): value is string => typeof value === 'string' && value.length > 0) || [])
       )];
 
       const uniqueProviders = [...new Set(
-        providersData?.map(item => item.provider).filter(Boolean) || []
+        (providersData?.map(item => item.provider).filter((value): value is string => typeof value === 'string' && value.length > 0) || [])
       )];
 
       const uniqueSourceTypes = [...new Set(
-        sourceTypesData?.map(item => item.source_type).filter(Boolean) || []
+        (sourceTypesData?.map(item => item.source_type).filter((value): value is string => typeof value === 'string' && value.length > 0) || [])
       )];
 
       setFilterOptions({
