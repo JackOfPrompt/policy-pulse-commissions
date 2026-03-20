@@ -1,62 +1,44 @@
+import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/context/AuthContext';
 import { Loader2 } from 'lucide-react';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
-  requiredRole?: 'super_admin' | 'admin' | 'agent' | 'employee' | 'customer';
-  allowedRoles?: string[];
 }
 
-export function ProtectedRoute({ 
-  children, 
-  requiredRole, 
-  allowedRoles 
-}: ProtectedRouteProps) {
-  const { user, profile, loading } = useAuth();
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const location = useLocation();
+  const { session, isLoading, org, orgUser } = useAuth();
 
-  if (loading) {
+  if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="flex items-center space-x-2">
-          <Loader2 className="h-6 w-6 animate-spin" />
-          <span>Loading...</span>
-        </div>
+      <div className="flex min-h-screen items-center justify-center bg-background">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
 
-  if (!user || !profile) {
-    return <Navigate to="/auth" state={{ from: location }} replace />;
+  if (!session) {
+    return <Navigate to="/login" replace />;
   }
 
-  // Check if user has required role
-  if (requiredRole && profile.role !== requiredRole) {
-    // Redirect based on user's actual role
-    const roleRoutes = {
-      super_admin: '/superadmin/dashboard',
-      admin: '/admin',
-      agent: '/agent',
-      employee: '/employee/dashboard',
-      customer: '/customer'
-    };
-    
-    return <Navigate to={roleRoutes[profile.role]} replace />;
+  if (!orgUser || !org) {
+    return <Navigate to="/login" replace />;
   }
 
-  // Check if user has one of the allowed roles
-  if (allowedRoles && !allowedRoles.includes(profile.role)) {
-    const roleRoutes = {
-      super_admin: '/superadmin/dashboard',
-      admin: '/admin',
-      agent: '/agent',
-      employee: '/employee/dashboard',
-      customer: '/customer'
-    };
-    
-    return <Navigate to={roleRoutes[profile.role]} replace />;
+  const isOnboardingRoute = location.pathname === '/onboarding';
+  const isOnboardingComplete = Boolean(org.industry && orgUser.employee_id);
+
+  if (!isOnboardingComplete && !isOnboardingRoute) {
+    return <Navigate to="/onboarding" replace />;
+  }
+
+  if (isOnboardingComplete && isOnboardingRoute) {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <>{children}</>;
-}
+};
+
+export default ProtectedRoute;

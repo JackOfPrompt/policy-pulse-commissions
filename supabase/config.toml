@@ -1,10 +1,13 @@
-project_id = "uisgtrxxgwlggvuejgrq"
+project_id = "gcbzvqcbqnmclarquniu"
 
-[functions.extract-policy]
+[functions.phonepay-initiate]
 verify_jwt = false
 
-[functions.save-policy]
+[functions.phonepay-status]
 verify_jwt = false
 
-[functions.create-tenant-admin]
-verify_jwt = true
+[functions.phonepay-webhook]
+verify_jwt = false
+
+[functions.attendance-punch]
+verify_jwt = false
