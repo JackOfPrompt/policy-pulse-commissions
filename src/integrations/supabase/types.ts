@@ -10,337 +10,195 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.5"
+    PostgrestVersion: "14.4"
   }
   public: {
     Tables: {
-      agent_commission_history: {
+      announcement_reads: {
         Row: {
-          agent_id: string | null
-          applied_grid_id: string | null
-          applied_grid_table: string | null
-          applied_tier_id: string | null
-          base_commission_rate: number | null
-          bonus_commission_rate: number | null
-          commission_amount: number
-          commission_percentage: number
-          created_at: string | null
+          announcement_id: string
+          employee_id: string
           id: string
-          is_reporting_employee_applied: boolean | null
-          misp_id: string | null
           org_id: string
-          policy_id: string
-          reward_commission_rate: number | null
-          total_commission_rate: number | null
-          used_override: boolean | null
+          read_at: string
         }
         Insert: {
-          agent_id?: string | null
-          applied_grid_id?: string | null
-          applied_grid_table?: string | null
-          applied_tier_id?: string | null
-          base_commission_rate?: number | null
-          bonus_commission_rate?: number | null
-          commission_amount: number
-          commission_percentage: number
-          created_at?: string | null
+          announcement_id: string
+          employee_id: string
           id?: string
-          is_reporting_employee_applied?: boolean | null
-          misp_id?: string | null
           org_id: string
-          policy_id: string
-          reward_commission_rate?: number | null
-          total_commission_rate?: number | null
-          used_override?: boolean | null
+          read_at?: string
         }
         Update: {
-          agent_id?: string | null
-          applied_grid_id?: string | null
-          applied_grid_table?: string | null
-          applied_tier_id?: string | null
-          base_commission_rate?: number | null
-          bonus_commission_rate?: number | null
-          commission_amount?: number
-          commission_percentage?: number
-          created_at?: string | null
+          announcement_id?: string
+          employee_id?: string
           id?: string
-          is_reporting_employee_applied?: boolean | null
-          misp_id?: string | null
           org_id?: string
-          policy_id?: string
-          reward_commission_rate?: number | null
-          total_commission_rate?: number | null
-          used_override?: boolean | null
+          read_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "agent_commission_history_agent_id_fkey"
-            columns: ["agent_id"]
+            foreignKeyName: "announcement_reads_announcement_id_fkey"
+            columns: ["announcement_id"]
             isOneToOne: false
-            referencedRelation: "agents"
+            referencedRelation: "announcements"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "agent_commission_history_applied_tier_id_fkey"
-            columns: ["applied_tier_id"]
+            foreignKeyName: "announcement_reads_employee_id_fkey"
+            columns: ["employee_id"]
             isOneToOne: false
-            referencedRelation: "commission_tiers"
+            referencedRelation: "employee_snapshot"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "agent_commission_history_misp_id_fkey"
-            columns: ["misp_id"]
-            isOneToOne: false
-            referencedRelation: "misps"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "agent_commission_history_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: false
-            referencedRelation: "policies"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "agent_commission_history_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: false
-            referencedRelation: "policy_commission_distribution_view"
-            referencedColumns: ["policy_id"]
-          },
-        ]
-      }
-      agents: {
-        Row: {
-          aadhar_card: string | null
-          aadhar_url: string | null
-          account_name: string | null
-          account_number: string | null
-          account_type: string | null
-          address: string | null
-          agent_code: string | null
-          agent_name: string
-          agent_type: string | null
-          bank_name: string | null
-          base_percentage: number | null
-          branch_name: string | null
-          cheque_doc: string | null
-          city: string | null
-          commission_tier_id: string | null
-          country: string | null
-          created_at: string | null
-          created_by: string | null
-          degree_doc: string | null
-          district: string | null
-          dob: string | null
-          email: string | null
-          emailpermissions: boolean | null
-          employee_id: string | null
-          gender: string | null
-          id: string
-          ifsc_code: string | null
-          mobilepermissions: boolean | null
-          org_id: string
-          other_doc: string | null
-          override_percentage: number | null
-          pan_card: string | null
-          pan_url: string | null
-          phone: string | null
-          pincode: string | null
-          profile_doc: string | null
-          qualification: string | null
-          reference: string | null
-          reporting_manager_id: string | null
-          reporting_manager_name: string | null
-          state: string | null
-          status: string | null
-          updated_at: string | null
-          updated_by: string | null
-        }
-        Insert: {
-          aadhar_card?: string | null
-          aadhar_url?: string | null
-          account_name?: string | null
-          account_number?: string | null
-          account_type?: string | null
-          address?: string | null
-          agent_code?: string | null
-          agent_name: string
-          agent_type?: string | null
-          bank_name?: string | null
-          base_percentage?: number | null
-          branch_name?: string | null
-          cheque_doc?: string | null
-          city?: string | null
-          commission_tier_id?: string | null
-          country?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          degree_doc?: string | null
-          district?: string | null
-          dob?: string | null
-          email?: string | null
-          emailpermissions?: boolean | null
-          employee_id?: string | null
-          gender?: string | null
-          id?: string
-          ifsc_code?: string | null
-          mobilepermissions?: boolean | null
-          org_id: string
-          other_doc?: string | null
-          override_percentage?: number | null
-          pan_card?: string | null
-          pan_url?: string | null
-          phone?: string | null
-          pincode?: string | null
-          profile_doc?: string | null
-          qualification?: string | null
-          reference?: string | null
-          reporting_manager_id?: string | null
-          reporting_manager_name?: string | null
-          state?: string | null
-          status?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Update: {
-          aadhar_card?: string | null
-          aadhar_url?: string | null
-          account_name?: string | null
-          account_number?: string | null
-          account_type?: string | null
-          address?: string | null
-          agent_code?: string | null
-          agent_name?: string
-          agent_type?: string | null
-          bank_name?: string | null
-          base_percentage?: number | null
-          branch_name?: string | null
-          cheque_doc?: string | null
-          city?: string | null
-          commission_tier_id?: string | null
-          country?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          degree_doc?: string | null
-          district?: string | null
-          dob?: string | null
-          email?: string | null
-          emailpermissions?: boolean | null
-          employee_id?: string | null
-          gender?: string | null
-          id?: string
-          ifsc_code?: string | null
-          mobilepermissions?: boolean | null
-          org_id?: string
-          other_doc?: string | null
-          override_percentage?: number | null
-          pan_card?: string | null
-          pan_url?: string | null
-          phone?: string | null
-          pincode?: string | null
-          profile_doc?: string | null
-          qualification?: string | null
-          reference?: string | null
-          reporting_manager_id?: string | null
-          reporting_manager_name?: string | null
-          state?: string | null
-          status?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "agents_commission_tier_id_fkey"
-            columns: ["commission_tier_id"]
-            isOneToOne: false
-            referencedRelation: "commission_tiers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "agents_employee_id_fkey"
+            foreignKeyName: "announcement_reads_employee_id_fkey"
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "agents_org_id_fkey"
+            foreignKeyName: "announcement_reads_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcement_reads_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "announcement_reads_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      announcements: {
+        Row: {
+          attachment_url: string | null
+          audience: string | null
+          body: string
+          created_at: string
+          created_by: string | null
+          department_id: string | null
+          designation_id: string | null
+          employee_id: string | null
+          expires_at: string | null
+          id: string
+          is_pinned: boolean | null
+          org_id: string
+          published_at: string | null
+          title: string
+          type: string | null
+        }
+        Insert: {
+          attachment_url?: string | null
+          audience?: string | null
+          body: string
+          created_at?: string
+          created_by?: string | null
+          department_id?: string | null
+          designation_id?: string | null
+          employee_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_pinned?: boolean | null
+          org_id: string
+          published_at?: string | null
+          title: string
+          type?: string | null
+        }
+        Update: {
+          attachment_url?: string | null
+          audience?: string | null
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          department_id?: string | null
+          designation_id?: string | null
+          employee_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_pinned?: boolean | null
+          org_id?: string
+          published_at?: string | null
+          title?: string
+          type?: string | null
+        }
+        Relationships: [
           {
-            foreignKeyName: "agents_reporting_manager_id_fkey"
-            columns: ["reporting_manager_id"]
+            foreignKeyName: "announcements_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_created_by_fkey"
+            columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
-        ]
-      }
-      branches: {
-        Row: {
-          address: string | null
-          branch_name: string
-          city: string | null
-          created_at: string | null
-          created_by: string | null
-          department: string | null
-          district: string | null
-          id: string
-          landmark: string | null
-          org_id: string
-          pincode: string | null
-          region: string | null
-          state: string | null
-          status: string | null
-          sub_department: string | null
-          updated_at: string | null
-          updated_by: string | null
-        }
-        Insert: {
-          address?: string | null
-          branch_name: string
-          city?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          department?: string | null
-          district?: string | null
-          id?: string
-          landmark?: string | null
-          org_id: string
-          pincode?: string | null
-          region?: string | null
-          state?: string | null
-          status?: string | null
-          sub_department?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Update: {
-          address?: string | null
-          branch_name?: string
-          city?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          department?: string | null
-          district?: string | null
-          id?: string
-          landmark?: string | null
-          org_id?: string
-          pincode?: string | null
-          region?: string | null
-          state?: string | null
-          status?: string | null
-          sub_department?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Relationships: [
           {
-            foreignKeyName: "branches_org_id_fkey"
+            foreignKeyName: "announcements_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_designation_id_fkey"
+            columns: ["designation_id"]
+            isOneToOne: false
+            referencedRelation: "designations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "announcements_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "announcements_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -348,151 +206,147 @@ export type Database = {
           },
         ]
       }
-      commission_tiers: {
+      asset_assignments: {
         Row: {
-          base_percentage: number
-          created_at: string | null
+          acknowledgement_signed: boolean | null
+          asset_id: string
+          assigned_by: string | null
+          assigned_on: string
+          condition_at_assign: string | null
+          condition_at_return: string | null
+          created_at: string
+          employee_id: string
+          id: string
+          notes: string | null
+          org_id: string
+          returned_on: string | null
+        }
+        Insert: {
+          acknowledgement_signed?: boolean | null
+          asset_id: string
+          assigned_by?: string | null
+          assigned_on?: string
+          condition_at_assign?: string | null
+          condition_at_return?: string | null
+          created_at?: string
+          employee_id: string
+          id?: string
+          notes?: string | null
+          org_id: string
+          returned_on?: string | null
+        }
+        Update: {
+          acknowledgement_signed?: boolean | null
+          asset_id?: string
+          assigned_by?: string | null
+          assigned_on?: string
+          condition_at_assign?: string | null
+          condition_at_return?: string | null
+          created_at?: string
+          employee_id?: string
+          id?: string
+          notes?: string | null
+          org_id?: string
+          returned_on?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "asset_assignments_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_assigned_by_fkey"
+            columns: ["assigned_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_assigned_by_fkey"
+            columns: ["assigned_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_assigned_by_fkey"
+            columns: ["assigned_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "asset_assignments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      asset_types: {
+        Row: {
+          created_at: string
           description: string | null
           id: string
-          is_active: boolean | null
-          max_premium: number | null
-          min_premium: number | null
           name: string
           org_id: string
-          product_type_id: string | null
-          provider_id: string | null
-          updated_at: string | null
         }
         Insert: {
-          base_percentage?: number
-          created_at?: string | null
+          created_at?: string
           description?: string | null
           id?: string
-          is_active?: boolean | null
-          max_premium?: number | null
-          min_premium?: number | null
           name: string
           org_id: string
-          product_type_id?: string | null
-          provider_id?: string | null
-          updated_at?: string | null
         }
         Update: {
-          base_percentage?: number
-          created_at?: string | null
+          created_at?: string
           description?: string | null
           id?: string
-          is_active?: boolean | null
-          max_premium?: number | null
-          min_premium?: number | null
           name?: string
           org_id?: string
-          product_type_id?: string | null
-          provider_id?: string | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-      coverage_types: {
-        Row: {
-          category: string | null
-          code: string
-          id: number
-          is_active: boolean | null
-          name: string
-        }
-        Insert: {
-          category?: string | null
-          code: string
-          id?: number
-          is_active?: boolean | null
-          name: string
-        }
-        Update: {
-          category?: string | null
-          code?: string
-          id?: number
-          is_active?: boolean | null
-          name?: string
-        }
-        Relationships: []
-      }
-      customers: {
-        Row: {
-          aadhar_number: string | null
-          address: string | null
-          city: string | null
-          company_name: string | null
-          created_at: string | null
-          created_by: string | null
-          customer_code: string | null
-          customer_type: string | null
-          date_of_birth: string | null
-          email: string | null
-          first_name: string | null
-          gender: string | null
-          gstin: string | null
-          id: string
-          last_name: string | null
-          org_id: string
-          pan_number: string | null
-          phone: string | null
-          pincode: string | null
-          state: string | null
-          updated_at: string | null
-          updated_by: string | null
-        }
-        Insert: {
-          aadhar_number?: string | null
-          address?: string | null
-          city?: string | null
-          company_name?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          customer_code?: string | null
-          customer_type?: string | null
-          date_of_birth?: string | null
-          email?: string | null
-          first_name?: string | null
-          gender?: string | null
-          gstin?: string | null
-          id?: string
-          last_name?: string | null
-          org_id: string
-          pan_number?: string | null
-          phone?: string | null
-          pincode?: string | null
-          state?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Update: {
-          aadhar_number?: string | null
-          address?: string | null
-          city?: string | null
-          company_name?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          customer_code?: string | null
-          customer_type?: string | null
-          date_of_birth?: string | null
-          email?: string | null
-          first_name?: string | null
-          gender?: string | null
-          gstin?: string | null
-          id?: string
-          last_name?: string | null
-          org_id?: string
-          pan_number?: string | null
-          phone?: string | null
-          pincode?: string | null
-          state?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "customers_org_id_fkey"
+            foreignKeyName: "asset_types_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "asset_types_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -500,194 +354,1324 @@ export type Database = {
           },
         ]
       }
-      employee_commission_history: {
+      assets: {
         Row: {
-          applied_grid_id: string | null
-          applied_grid_table: string | null
-          base_commission_rate: number | null
-          bonus_commission_rate: number | null
-          commission_amount: number
-          created_at: string | null
-          employee_id: string | null
+          asset_code: string
+          asset_type_id: string
+          brand: string | null
+          condition: string | null
+          created_at: string
           id: string
-          is_reporting_employee: boolean | null
+          model: string | null
+          notes: string | null
           org_id: string
-          policy_id: string
-          reward_commission_rate: number | null
-          total_commission_rate: number | null
+          purchase_date: string | null
+          purchase_price: number | null
+          serial_number: string | null
+          status: string | null
+          updated_at: string
+          warranty_expiry: string | null
         }
         Insert: {
-          applied_grid_id?: string | null
-          applied_grid_table?: string | null
-          base_commission_rate?: number | null
-          bonus_commission_rate?: number | null
-          commission_amount: number
-          created_at?: string | null
-          employee_id?: string | null
+          asset_code: string
+          asset_type_id: string
+          brand?: string | null
+          condition?: string | null
+          created_at?: string
           id?: string
-          is_reporting_employee?: boolean | null
+          model?: string | null
+          notes?: string | null
           org_id: string
-          policy_id: string
-          reward_commission_rate?: number | null
-          total_commission_rate?: number | null
+          purchase_date?: string | null
+          purchase_price?: number | null
+          serial_number?: string | null
+          status?: string | null
+          updated_at?: string
+          warranty_expiry?: string | null
         }
         Update: {
-          applied_grid_id?: string | null
-          applied_grid_table?: string | null
-          base_commission_rate?: number | null
-          bonus_commission_rate?: number | null
-          commission_amount?: number
-          created_at?: string | null
+          asset_code?: string
+          asset_type_id?: string
+          brand?: string | null
+          condition?: string | null
+          created_at?: string
+          id?: string
+          model?: string | null
+          notes?: string | null
+          org_id?: string
+          purchase_date?: string | null
+          purchase_price?: number | null
+          serial_number?: string | null
+          status?: string | null
+          updated_at?: string
+          warranty_expiry?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assets_asset_type_id_fkey"
+            columns: ["asset_type_id"]
+            isOneToOne: false
+            referencedRelation: "asset_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assets_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "assets_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      attendance_locations: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean | null
+          latitude: number
+          longitude: number
+          name: string
+          org_id: string
+          radius_meters: number | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          latitude: number
+          longitude: number
+          name: string
+          org_id: string
+          radius_meters?: number | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          latitude?: number
+          longitude?: number
+          name?: string
+          org_id?: string
+          radius_meters?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_locations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "attendance_locations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      attendance_logs: {
+        Row: {
+          created_at: string
+          date: string
+          device_info: string | null
+          employee_id: string
+          id: string
+          is_regularized: boolean | null
+          is_wfh: boolean | null
+          notes: string | null
+          org_id: string
+          punch_in_accuracy: number | null
+          punch_in_address: string | null
+          punch_in_distance_m: number | null
+          punch_in_geo_valid: boolean | null
+          punch_in_lat: number | null
+          punch_in_lng: number | null
+          punch_in_location: string | null
+          punch_in_location_name: string | null
+          punch_in_selfie_url: string | null
+          punch_in_time: string | null
+          punch_out_accuracy: number | null
+          punch_out_address: string | null
+          punch_out_distance_m: number | null
+          punch_out_geo_valid: boolean | null
+          punch_out_lat: number | null
+          punch_out_lng: number | null
+          punch_out_location: string | null
+          punch_out_location_name: string | null
+          punch_out_selfie_url: string | null
+          punch_out_time: string | null
+          regularized_by: string | null
+          status: string | null
+          total_hours: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          device_info?: string | null
+          employee_id: string
+          id?: string
+          is_regularized?: boolean | null
+          is_wfh?: boolean | null
+          notes?: string | null
+          org_id: string
+          punch_in_accuracy?: number | null
+          punch_in_address?: string | null
+          punch_in_distance_m?: number | null
+          punch_in_geo_valid?: boolean | null
+          punch_in_lat?: number | null
+          punch_in_lng?: number | null
+          punch_in_location?: string | null
+          punch_in_location_name?: string | null
+          punch_in_selfie_url?: string | null
+          punch_in_time?: string | null
+          punch_out_accuracy?: number | null
+          punch_out_address?: string | null
+          punch_out_distance_m?: number | null
+          punch_out_geo_valid?: boolean | null
+          punch_out_lat?: number | null
+          punch_out_lng?: number | null
+          punch_out_location?: string | null
+          punch_out_location_name?: string | null
+          punch_out_selfie_url?: string | null
+          punch_out_time?: string | null
+          regularized_by?: string | null
+          status?: string | null
+          total_hours?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          device_info?: string | null
+          employee_id?: string
+          id?: string
+          is_regularized?: boolean | null
+          is_wfh?: boolean | null
+          notes?: string | null
+          org_id?: string
+          punch_in_accuracy?: number | null
+          punch_in_address?: string | null
+          punch_in_distance_m?: number | null
+          punch_in_geo_valid?: boolean | null
+          punch_in_lat?: number | null
+          punch_in_lng?: number | null
+          punch_in_location?: string | null
+          punch_in_location_name?: string | null
+          punch_in_selfie_url?: string | null
+          punch_in_time?: string | null
+          punch_out_accuracy?: number | null
+          punch_out_address?: string | null
+          punch_out_distance_m?: number | null
+          punch_out_geo_valid?: boolean | null
+          punch_out_lat?: number | null
+          punch_out_lng?: number | null
+          punch_out_location?: string | null
+          punch_out_location_name?: string | null
+          punch_out_selfie_url?: string | null
+          punch_out_time?: string | null
+          regularized_by?: string | null
+          status?: string | null
+          total_hours?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_punch_in_location_fkey"
+            columns: ["punch_in_location"]
+            isOneToOne: false
+            referencedRelation: "attendance_locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_punch_out_location_fkey"
+            columns: ["punch_out_location"]
+            isOneToOne: false
+            referencedRelation: "attendance_locations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_regularized_by_fkey"
+            columns: ["regularized_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_regularized_by_fkey"
+            columns: ["regularized_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_logs_regularized_by_fkey"
+            columns: ["regularized_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      audit_logs: {
+        Row: {
+          action: string
+          created_at: string
+          employee_id: string | null
+          id: string
+          ip_address: string | null
+          new_data: Json | null
+          old_data: Json | null
+          org_id: string
+          record_id: string | null
+          table_name: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string
           employee_id?: string | null
           id?: string
-          is_reporting_employee?: boolean | null
-          org_id?: string
-          policy_id?: string
-          reward_commission_rate?: number | null
-          total_commission_rate?: number | null
+          ip_address?: string | null
+          new_data?: Json | null
+          old_data?: Json | null
+          org_id: string
+          record_id?: string | null
+          table_name?: string | null
+          user_id?: string | null
         }
-        Relationships: []
+        Update: {
+          action?: string
+          created_at?: string
+          employee_id?: string | null
+          id?: string
+          ip_address?: string | null
+          new_data?: Json | null
+          old_data?: Json | null
+          org_id?: string
+          record_id?: string | null
+          table_name?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "audit_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audit_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audit_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "audit_logs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "audit_logs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      billing_invoices: {
+        Row: {
+          created_at: string
+          days_in_month: number
+          due_date: string | null
+          employee_count: number
+          gst_amount: number | null
+          gst_percent: number | null
+          id: string
+          invoice_number: string
+          min_billing_applied: boolean | null
+          month: number
+          org_id: string
+          paid_at: string | null
+          pdf_url: string | null
+          phonepe_order_id: string | null
+          phonepe_payment_id: string | null
+          plan_id: string | null
+          rate_per_day: number | null
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          status: string | null
+          subtotal: number
+          total_amount: number | null
+          year: number
+        }
+        Insert: {
+          created_at?: string
+          days_in_month: number
+          due_date?: string | null
+          employee_count: number
+          gst_amount?: number | null
+          gst_percent?: number | null
+          id?: string
+          invoice_number: string
+          min_billing_applied?: boolean | null
+          month: number
+          org_id: string
+          paid_at?: string | null
+          pdf_url?: string | null
+          phonepe_order_id?: string | null
+          phonepe_payment_id?: string | null
+          plan_id?: string | null
+          rate_per_day?: number | null
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: string | null
+          subtotal: number
+          total_amount?: number | null
+          year: number
+        }
+        Update: {
+          created_at?: string
+          days_in_month?: number
+          due_date?: string | null
+          employee_count?: number
+          gst_amount?: number | null
+          gst_percent?: number | null
+          id?: string
+          invoice_number?: string
+          min_billing_applied?: boolean | null
+          month?: number
+          org_id?: string
+          paid_at?: string | null
+          pdf_url?: string | null
+          phonepe_order_id?: string | null
+          phonepe_payment_id?: string | null
+          plan_id?: string | null
+          rate_per_day?: number | null
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: string | null
+          subtotal?: number
+          total_amount?: number | null
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "billing_invoices_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "billing_invoices_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_invoices_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      departments: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          org_id: string
+          parent_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          org_id: string
+          parent_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          org_id?: string
+          parent_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "departments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "departments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "departments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      designations: {
+        Row: {
+          created_at: string
+          id: string
+          level: number | null
+          org_id: string
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          level?: number | null
+          org_id: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          level?: number | null
+          org_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "designations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "designations_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_documents: {
+        Row: {
+          created_at: string
+          document_type: string
+          employee_id: string
+          file_name: string
+          id: string
+          org_id: string
+          s3_url: string
+          uploaded_by: string | null
+        }
+        Insert: {
+          created_at?: string
+          document_type: string
+          employee_id: string
+          file_name: string
+          id?: string
+          org_id: string
+          s3_url: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          document_type?: string
+          employee_id?: string
+          file_name?: string
+          id?: string
+          org_id?: string
+          s3_url?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_documents_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_documents_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_documents_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_documents_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employee_documents_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_documents_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_documents_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_documents_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_loans: {
+        Row: {
+          approved_by: string | null
+          created_at: string
+          disbursed_amount: number | null
+          disbursed_on: string | null
+          emi_amount: number | null
+          emi_months: number | null
+          employee_id: string
+          id: string
+          loan_type: string | null
+          org_id: string
+          outstanding_amount: number | null
+          reason: string | null
+          status: string | null
+          total_amount: number
+          updated_at: string
+        }
+        Insert: {
+          approved_by?: string | null
+          created_at?: string
+          disbursed_amount?: number | null
+          disbursed_on?: string | null
+          emi_amount?: number | null
+          emi_months?: number | null
+          employee_id: string
+          id?: string
+          loan_type?: string | null
+          org_id: string
+          outstanding_amount?: number | null
+          reason?: string | null
+          status?: string | null
+          total_amount: number
+          updated_at?: string
+        }
+        Update: {
+          approved_by?: string | null
+          created_at?: string
+          disbursed_amount?: number | null
+          disbursed_on?: string | null
+          emi_amount?: number | null
+          emi_months?: number | null
+          employee_id?: string
+          id?: string
+          loan_type?: string | null
+          org_id?: string
+          outstanding_amount?: number | null
+          reason?: string | null
+          status?: string | null
+          total_amount?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_loans_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_loans_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_loans_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_loans_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_loans_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_loans_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_loans_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employee_loans_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_onboarding_tasks: {
+        Row: {
+          assigned_to: string | null
+          checklist_id: string
+          completed_by: string | null
+          completed_on: string | null
+          created_at: string
+          document_url: string | null
+          due_date: string | null
+          employee_id: string
+          id: string
+          item_id: string
+          notes: string | null
+          org_id: string
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          checklist_id: string
+          completed_by?: string | null
+          completed_on?: string | null
+          created_at?: string
+          document_url?: string | null
+          due_date?: string | null
+          employee_id: string
+          id?: string
+          item_id: string
+          notes?: string | null
+          org_id: string
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          checklist_id?: string
+          completed_by?: string | null
+          completed_on?: string | null
+          created_at?: string
+          document_url?: string | null
+          due_date?: string | null
+          employee_id?: string
+          id?: string
+          item_id?: string
+          notes?: string | null
+          org_id?: string
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_onboarding_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_checklist_id_fkey"
+            columns: ["checklist_id"]
+            isOneToOne: false
+            referencedRelation: "onboarding_checklists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_completed_by_fkey"
+            columns: ["completed_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_completed_by_fkey"
+            columns: ["completed_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_completed_by_fkey"
+            columns: ["completed_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "onboarding_checklist_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employee_onboarding_tasks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_salaries: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          ctc_annual: number
+          effective_from: string
+          effective_to: string | null
+          employee_id: string
+          id: string
+          org_id: string
+          structure_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          ctc_annual: number
+          effective_from: string
+          effective_to?: string | null
+          employee_id: string
+          id?: string
+          org_id: string
+          structure_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          ctc_annual?: number
+          effective_from?: string
+          effective_to?: string | null
+          employee_id?: string
+          id?: string
+          org_id?: string
+          structure_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_salaries_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_salaries_structure_id_fkey"
+            columns: ["structure_id"]
+            isOneToOne: false
+            referencedRelation: "salary_structures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      employee_transfers: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          completed_at: string | null
+          created_at: string
+          employee_id: string
+          from_org_id: string
+          group_id: string
+          id: string
+          initiated_by: string | null
+          new_ctc: number | null
+          new_department: string | null
+          new_designation: string | null
+          reason: string | null
+          status: string | null
+          to_org_id: string
+          transfer_date: string
+          transfer_type: string | null
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          completed_at?: string | null
+          created_at?: string
+          employee_id: string
+          from_org_id: string
+          group_id: string
+          id?: string
+          initiated_by?: string | null
+          new_ctc?: number | null
+          new_department?: string | null
+          new_designation?: string | null
+          reason?: string | null
+          status?: string | null
+          to_org_id: string
+          transfer_date: string
+          transfer_type?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          completed_at?: string | null
+          created_at?: string
+          employee_id?: string
+          from_org_id?: string
+          group_id?: string
+          id?: string
+          initiated_by?: string | null
+          new_ctc?: number | null
+          new_department?: string | null
+          new_designation?: string | null
+          reason?: string | null
+          status?: string | null
+          to_org_id?: string
+          transfer_date?: string
+          transfer_type?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employee_transfers_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_transfers_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_transfers_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_transfers_from_org_id_fkey"
+            columns: ["from_org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employee_transfers_from_org_id_fkey"
+            columns: ["from_org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_transfers_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employee_transfers_to_org_id_fkey"
+            columns: ["to_org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employee_transfers_to_org_id_fkey"
+            columns: ["to_org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       employees: {
         Row: {
-          aadhar_card: string | null
-          aadhar_url: string | null
-          account_name: string | null
-          account_number: string | null
-          account_type: string | null
-          address: string | null
+          aadhaar_last4: string | null
+          address_line1: string | null
+          address_line2: string | null
+          bank_account_no: string | null
+          bank_ifsc: string | null
           bank_name: string | null
-          branch_id: string | null
-          branch_name: string | null
-          cheque_doc: string | null
+          blood_group: string | null
           city: string | null
-          country: string | null
-          created_at: string | null
-          created_by: string | null
-          degree_doc: string | null
-          department: string | null
-          designation: string | null
-          district: string | null
-          dob: string | null
-          email: string | null
-          emailpermissions: boolean | null
-          employee_code: string | null
+          created_at: string
+          date_of_birth: string | null
+          date_of_joining: string
+          date_of_leaving: string | null
+          department_id: string | null
+          designation_id: string | null
+          email: string
+          emergency_contact_name: string | null
+          emergency_contact_phone: string | null
+          emergency_contact_relation: string | null
+          employee_code: string
+          employment_status: string | null
+          employment_type: string | null
+          esic_number: string | null
+          exit_reason: string | null
+          first_name: string
           gender: string | null
+          group_id: string | null
           id: string
-          ifsc_code: string | null
-          mobilepermissions: boolean | null
-          name: string
+          is_group_level: boolean | null
+          last_name: string
+          manager_id: string | null
+          notice_period_days: number | null
           org_id: string
-          other_doc: string | null
-          pan_card: string | null
-          pan_url: string | null
+          pan: string | null
           phone: string | null
           pincode: string | null
-          profile_doc: string | null
-          qualification: string | null
-          reference: string | null
-          reporting_employee_id: string | null
-          reporting_manager: string | null
+          probation_end_date: string | null
+          probation_status: string | null
+          profile_photo_url: string | null
+          rehire_eligible: boolean | null
           state: string | null
-          status: string | null
-          updated_at: string | null
-          updated_by: string | null
+          uan: string | null
+          updated_at: string
+          user_id: string | null
+          work_location: string | null
         }
         Insert: {
-          aadhar_card?: string | null
-          aadhar_url?: string | null
-          account_name?: string | null
-          account_number?: string | null
-          account_type?: string | null
-          address?: string | null
+          aadhaar_last4?: string | null
+          address_line1?: string | null
+          address_line2?: string | null
+          bank_account_no?: string | null
+          bank_ifsc?: string | null
           bank_name?: string | null
-          branch_id?: string | null
-          branch_name?: string | null
-          cheque_doc?: string | null
+          blood_group?: string | null
           city?: string | null
-          country?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          degree_doc?: string | null
-          department?: string | null
-          designation?: string | null
-          district?: string | null
-          dob?: string | null
-          email?: string | null
-          emailpermissions?: boolean | null
-          employee_code?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          date_of_joining: string
+          date_of_leaving?: string | null
+          department_id?: string | null
+          designation_id?: string | null
+          email: string
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          emergency_contact_relation?: string | null
+          employee_code: string
+          employment_status?: string | null
+          employment_type?: string | null
+          esic_number?: string | null
+          exit_reason?: string | null
+          first_name: string
           gender?: string | null
+          group_id?: string | null
           id?: string
-          ifsc_code?: string | null
-          mobilepermissions?: boolean | null
-          name: string
+          is_group_level?: boolean | null
+          last_name: string
+          manager_id?: string | null
+          notice_period_days?: number | null
           org_id: string
-          other_doc?: string | null
-          pan_card?: string | null
-          pan_url?: string | null
+          pan?: string | null
           phone?: string | null
           pincode?: string | null
-          profile_doc?: string | null
-          qualification?: string | null
-          reference?: string | null
-          reporting_employee_id?: string | null
-          reporting_manager?: string | null
+          probation_end_date?: string | null
+          probation_status?: string | null
+          profile_photo_url?: string | null
+          rehire_eligible?: boolean | null
           state?: string | null
-          status?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
+          uan?: string | null
+          updated_at?: string
+          user_id?: string | null
+          work_location?: string | null
         }
         Update: {
-          aadhar_card?: string | null
-          aadhar_url?: string | null
-          account_name?: string | null
-          account_number?: string | null
-          account_type?: string | null
-          address?: string | null
+          aadhaar_last4?: string | null
+          address_line1?: string | null
+          address_line2?: string | null
+          bank_account_no?: string | null
+          bank_ifsc?: string | null
           bank_name?: string | null
-          branch_id?: string | null
-          branch_name?: string | null
-          cheque_doc?: string | null
+          blood_group?: string | null
           city?: string | null
-          country?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          degree_doc?: string | null
-          department?: string | null
-          designation?: string | null
-          district?: string | null
-          dob?: string | null
-          email?: string | null
-          emailpermissions?: boolean | null
-          employee_code?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          date_of_joining?: string
+          date_of_leaving?: string | null
+          department_id?: string | null
+          designation_id?: string | null
+          email?: string
+          emergency_contact_name?: string | null
+          emergency_contact_phone?: string | null
+          emergency_contact_relation?: string | null
+          employee_code?: string
+          employment_status?: string | null
+          employment_type?: string | null
+          esic_number?: string | null
+          exit_reason?: string | null
+          first_name?: string
           gender?: string | null
+          group_id?: string | null
           id?: string
-          ifsc_code?: string | null
-          mobilepermissions?: boolean | null
-          name?: string
+          is_group_level?: boolean | null
+          last_name?: string
+          manager_id?: string | null
+          notice_period_days?: number | null
           org_id?: string
-          other_doc?: string | null
-          pan_card?: string | null
-          pan_url?: string | null
+          pan?: string | null
           phone?: string | null
           pincode?: string | null
-          profile_doc?: string | null
-          qualification?: string | null
-          reference?: string | null
-          reporting_employee_id?: string | null
-          reporting_manager?: string | null
+          probation_end_date?: string | null
+          probation_status?: string | null
+          profile_photo_url?: string | null
+          rehire_eligible?: boolean | null
           state?: string | null
-          status?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
+          uan?: string | null
+          updated_at?: string
+          user_id?: string | null
+          work_location?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "employees_branch_id_fkey"
-            columns: ["branch_id"]
+            foreignKeyName: "employees_department_id_fkey"
+            columns: ["department_id"]
             isOneToOne: false
-            referencedRelation: "branches"
+            referencedRelation: "departments"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_designation_id_fkey"
+            columns: ["designation_id"]
+            isOneToOne: false
+            referencedRelation: "designations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_manager_id_fkey"
+            columns: ["manager_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_manager_id_fkey"
+            columns: ["manager_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_manager_id_fkey"
+            columns: ["manager_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
           },
           {
             foreignKeyName: "employees_org_id_fkey"
@@ -696,811 +1680,1406 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "employees_reporting_manager_fkey"
-            columns: ["reporting_manager"]
-            isOneToOne: false
-            referencedRelation: "employees"
-            referencedColumns: ["id"]
-          },
         ]
       }
-      fuel_types: {
+      exit_interviews: {
         Row: {
-          code: string
-          id: number
-          is_active: boolean | null
-          name: string
-        }
-        Insert: {
-          code: string
-          id?: number
-          is_active?: boolean | null
-          name: string
-        }
-        Update: {
-          code?: string
-          id?: number
-          is_active?: boolean | null
-          name?: string
-        }
-        Relationships: []
-      }
-      health_payout_grid: {
-        Row: {
-          age_group: string | null
-          bonus_commission_rate: number | null
-          commission_rate: number
-          created_at: string | null
-          created_by: string | null
-          effective_from: string
-          effective_to: string | null
-          family_size: number | null
+          compensation_rating: number | null
+          confidential_notes: string | null
+          created_at: string
+          detailed_feedback: string | null
+          employee_id: string
+          growth_rating: number | null
           id: string
-          is_active: boolean | null
-          max_premium: number | null
-          min_premium: number | null
+          interview_date: string | null
+          interviewed_by: string | null
+          job_satisfaction: number | null
+          manager_rating: number | null
           org_id: string
-          plan_name: string
-          product_sub_type: string
-          product_type: string
-          product_type_id: string | null
-          provider: string
-          provider_id: string | null
-          reward_rate: number
-          sum_insured_max: number | null
-          sum_insured_min: number | null
-          total_rate: number | null
-          updated_at: string | null
-          updated_by: string | null
-          version_no: number
+          reason_for_leaving: string | null
+          rehire_recommended: boolean | null
+          separation_id: string | null
+          work_env_rating: number | null
+          would_recommend_org: boolean | null
         }
         Insert: {
-          age_group?: string | null
-          bonus_commission_rate?: number | null
-          commission_rate: number
-          created_at?: string | null
-          created_by?: string | null
-          effective_from?: string
-          effective_to?: string | null
-          family_size?: number | null
+          compensation_rating?: number | null
+          confidential_notes?: string | null
+          created_at?: string
+          detailed_feedback?: string | null
+          employee_id: string
+          growth_rating?: number | null
           id?: string
-          is_active?: boolean | null
-          max_premium?: number | null
-          min_premium?: number | null
+          interview_date?: string | null
+          interviewed_by?: string | null
+          job_satisfaction?: number | null
+          manager_rating?: number | null
           org_id: string
-          plan_name: string
-          product_sub_type: string
-          product_type: string
-          product_type_id?: string | null
-          provider: string
-          provider_id?: string | null
-          reward_rate?: number
-          sum_insured_max?: number | null
-          sum_insured_min?: number | null
-          total_rate?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
-          version_no?: number
+          reason_for_leaving?: string | null
+          rehire_recommended?: boolean | null
+          separation_id?: string | null
+          work_env_rating?: number | null
+          would_recommend_org?: boolean | null
         }
         Update: {
-          age_group?: string | null
-          bonus_commission_rate?: number | null
-          commission_rate?: number
-          created_at?: string | null
-          created_by?: string | null
-          effective_from?: string
-          effective_to?: string | null
-          family_size?: number | null
+          compensation_rating?: number | null
+          confidential_notes?: string | null
+          created_at?: string
+          detailed_feedback?: string | null
+          employee_id?: string
+          growth_rating?: number | null
           id?: string
-          is_active?: boolean | null
-          max_premium?: number | null
-          min_premium?: number | null
+          interview_date?: string | null
+          interviewed_by?: string | null
+          job_satisfaction?: number | null
+          manager_rating?: number | null
           org_id?: string
-          plan_name?: string
-          product_sub_type?: string
-          product_type?: string
-          product_type_id?: string | null
-          provider?: string
-          provider_id?: string | null
-          reward_rate?: number
-          sum_insured_max?: number | null
-          sum_insured_min?: number | null
-          total_rate?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
-          version_no?: number
-        }
-        Relationships: []
-      }
-      health_policy_details: {
-        Row: {
-          benefits: Json | null
-          co_pay: number | null
-          cover_type: string | null
-          created_at: string | null
-          exclusions: Json | null
-          policy_id: string
-          policy_type: string | null
-          uin: string | null
-          updated_at: string | null
-          waiting_period: number | null
-        }
-        Insert: {
-          benefits?: Json | null
-          co_pay?: number | null
-          cover_type?: string | null
-          created_at?: string | null
-          exclusions?: Json | null
-          policy_id: string
-          policy_type?: string | null
-          uin?: string | null
-          updated_at?: string | null
-          waiting_period?: number | null
-        }
-        Update: {
-          benefits?: Json | null
-          co_pay?: number | null
-          cover_type?: string | null
-          created_at?: string | null
-          exclusions?: Json | null
-          policy_id?: string
-          policy_type?: string | null
-          uin?: string | null
-          updated_at?: string | null
-          waiting_period?: number | null
+          reason_for_leaving?: string | null
+          rehire_recommended?: boolean | null
+          separation_id?: string | null
+          work_env_rating?: number | null
+          would_recommend_org?: boolean | null
         }
         Relationships: [
           {
-            foreignKeyName: "health_policy_details_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: true
-            referencedRelation: "policies"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "health_policy_details_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: true
-            referencedRelation: "policy_commission_distribution_view"
-            referencedColumns: ["policy_id"]
-          },
-        ]
-      }
-      insured_members: {
-        Row: {
-          created_at: string | null
-          dob: string | null
-          gender: string | null
-          id: string
-          member_id: string | null
-          name: string
-          policy_id: string
-          pre_existing_diseases: string | null
-          relationship: string | null
-          sum_insured: number | null
-          updated_at: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          dob?: string | null
-          gender?: string | null
-          id?: string
-          member_id?: string | null
-          name: string
-          policy_id: string
-          pre_existing_diseases?: string | null
-          relationship?: string | null
-          sum_insured?: number | null
-          updated_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          dob?: string | null
-          gender?: string | null
-          id?: string
-          member_id?: string | null
-          name?: string
-          policy_id?: string
-          pre_existing_diseases?: string | null
-          relationship?: string | null
-          sum_insured?: number | null
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "insured_members_policy_id_fkey"
-            columns: ["policy_id"]
+            foreignKeyName: "exit_interviews_employee_id_fkey"
+            columns: ["employee_id"]
             isOneToOne: false
-            referencedRelation: "health_policy_details"
-            referencedColumns: ["policy_id"]
-          },
-        ]
-      }
-      life_payout_grid: {
-        Row: {
-          bonus_commission_rate: number | null
-          commission_end_date: string | null
-          commission_rate: number
-          commission_start_date: string
-          created_at: string | null
-          created_by: string | null
-          grid_effective_from: string | null
-          grid_effective_to: string | null
-          id: string
-          is_active: boolean | null
-          max_premium: number | null
-          min_premium: number | null
-          org_id: string
-          plan_name: string | null
-          plan_type: string | null
-          ppt: number | null
-          product_sub_type: string | null
-          product_type: string
-          product_type_id: string | null
-          provider: string
-          provider_id: string | null
-          pt: number | null
-          reward_rate: number | null
-          total_rate: number | null
-          updated_at: string | null
-          updated_by: string | null
-          variable_end_date: string | null
-          variable_start_date: string | null
-          version_no: number
-        }
-        Insert: {
-          bonus_commission_rate?: number | null
-          commission_end_date?: string | null
-          commission_rate: number
-          commission_start_date?: string
-          created_at?: string | null
-          created_by?: string | null
-          grid_effective_from?: string | null
-          grid_effective_to?: string | null
-          id?: string
-          is_active?: boolean | null
-          max_premium?: number | null
-          min_premium?: number | null
-          org_id: string
-          plan_name?: string | null
-          plan_type?: string | null
-          ppt?: number | null
-          product_sub_type?: string | null
-          product_type: string
-          product_type_id?: string | null
-          provider: string
-          provider_id?: string | null
-          pt?: number | null
-          reward_rate?: number | null
-          total_rate?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
-          variable_end_date?: string | null
-          variable_start_date?: string | null
-          version_no?: number
-        }
-        Update: {
-          bonus_commission_rate?: number | null
-          commission_end_date?: string | null
-          commission_rate?: number
-          commission_start_date?: string
-          created_at?: string | null
-          created_by?: string | null
-          grid_effective_from?: string | null
-          grid_effective_to?: string | null
-          id?: string
-          is_active?: boolean | null
-          max_premium?: number | null
-          min_premium?: number | null
-          org_id?: string
-          plan_name?: string | null
-          plan_type?: string | null
-          ppt?: number | null
-          product_sub_type?: string | null
-          product_type?: string
-          product_type_id?: string | null
-          provider?: string
-          provider_id?: string | null
-          pt?: number | null
-          reward_rate?: number | null
-          total_rate?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
-          variable_end_date?: string | null
-          variable_start_date?: string | null
-          version_no?: number
-        }
-        Relationships: []
-      }
-      life_policy_details: {
-        Row: {
-          benefits: Json | null
-          created_at: string | null
-          maturity_date: string | null
-          plan_type: string | null
-          policy_id: string
-          policy_term: number | null
-          premium_frequency: string | null
-          premium_payment_term: number | null
-          sum_assured: number | null
-          tax_benefits: string | null
-          uin: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          benefits?: Json | null
-          created_at?: string | null
-          maturity_date?: string | null
-          plan_type?: string | null
-          policy_id: string
-          policy_term?: number | null
-          premium_frequency?: string | null
-          premium_payment_term?: number | null
-          sum_assured?: number | null
-          tax_benefits?: string | null
-          uin?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          benefits?: Json | null
-          created_at?: string | null
-          maturity_date?: string | null
-          plan_type?: string | null
-          policy_id?: string
-          policy_term?: number | null
-          premium_frequency?: string | null
-          premium_payment_term?: number | null
-          sum_assured?: number | null
-          tax_benefits?: string | null
-          uin?: string | null
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "life_policy_details_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: true
-            referencedRelation: "policies"
+            referencedRelation: "employee_snapshot"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "life_policy_details_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: true
-            referencedRelation: "policy_commission_distribution_view"
-            referencedColumns: ["policy_id"]
-          },
-        ]
-      }
-      misps: {
-        Row: {
-          account_holder_name: string | null
-          account_number: string | null
-          account_type: string | null
-          address: string | null
-          bank_name: string | null
-          channel_partner_name: string
-          cheque_doc: string | null
-          city: string | null
-          commission_tier_id: string | null
-          company_back_photo: string | null
-          company_front_photo: string | null
-          company_left_photo: string | null
-          company_right_photo: string | null
-          created_at: string | null
-          created_by: string | null
-          dealer_gst_certificate_doc: string | null
-          dealer_gst_number: string | null
-          dealer_pan_card_doc: string | null
-          dealer_pan_number: string | null
-          dealer_principal_email_id: string | null
-          dealer_principal_firstname: string | null
-          dealer_principal_kyc: string | null
-          dealer_principal_kyc_doc: string | null
-          dealer_principal_lastname: string | null
-          dealer_principal_phone_number: string | null
-          dealer_principal_photo: string | null
-          district: string | null
-          emailpermissions: boolean | null
-          employee_id: string | null
-          id: string
-          ifsc_code: string | null
-          landmark: string | null
-          misp_agreement_doc: string | null
-          mobilepermissions: boolean | null
-          org_id: string
-          override_percentage: number | null
-          percentage: number | null
-          pincode: string | null
-          reporting_manager_id: string | null
-          reporting_manager_name: string | null
-          sales_person_educational_certificate: string | null
-          sales_person_educational_certificate_doc: string | null
-          sales_person_email_id: string | null
-          sales_person_firstname: string | null
-          sales_person_kyc: string | null
-          sales_person_kyc_doc: string | null
-          sales_person_lastname: string | null
-          sales_person_mobile_number: string | null
-          sales_person_photo: string | null
-          state: string | null
-          type_of_dealer: string | null
-          updated_at: string | null
-          updated_by: string | null
-        }
-        Insert: {
-          account_holder_name?: string | null
-          account_number?: string | null
-          account_type?: string | null
-          address?: string | null
-          bank_name?: string | null
-          channel_partner_name: string
-          cheque_doc?: string | null
-          city?: string | null
-          commission_tier_id?: string | null
-          company_back_photo?: string | null
-          company_front_photo?: string | null
-          company_left_photo?: string | null
-          company_right_photo?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          dealer_gst_certificate_doc?: string | null
-          dealer_gst_number?: string | null
-          dealer_pan_card_doc?: string | null
-          dealer_pan_number?: string | null
-          dealer_principal_email_id?: string | null
-          dealer_principal_firstname?: string | null
-          dealer_principal_kyc?: string | null
-          dealer_principal_kyc_doc?: string | null
-          dealer_principal_lastname?: string | null
-          dealer_principal_phone_number?: string | null
-          dealer_principal_photo?: string | null
-          district?: string | null
-          emailpermissions?: boolean | null
-          employee_id?: string | null
-          id?: string
-          ifsc_code?: string | null
-          landmark?: string | null
-          misp_agreement_doc?: string | null
-          mobilepermissions?: boolean | null
-          org_id: string
-          override_percentage?: number | null
-          percentage?: number | null
-          pincode?: string | null
-          reporting_manager_id?: string | null
-          reporting_manager_name?: string | null
-          sales_person_educational_certificate?: string | null
-          sales_person_educational_certificate_doc?: string | null
-          sales_person_email_id?: string | null
-          sales_person_firstname?: string | null
-          sales_person_kyc?: string | null
-          sales_person_kyc_doc?: string | null
-          sales_person_lastname?: string | null
-          sales_person_mobile_number?: string | null
-          sales_person_photo?: string | null
-          state?: string | null
-          type_of_dealer?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Update: {
-          account_holder_name?: string | null
-          account_number?: string | null
-          account_type?: string | null
-          address?: string | null
-          bank_name?: string | null
-          channel_partner_name?: string
-          cheque_doc?: string | null
-          city?: string | null
-          commission_tier_id?: string | null
-          company_back_photo?: string | null
-          company_front_photo?: string | null
-          company_left_photo?: string | null
-          company_right_photo?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          dealer_gst_certificate_doc?: string | null
-          dealer_gst_number?: string | null
-          dealer_pan_card_doc?: string | null
-          dealer_pan_number?: string | null
-          dealer_principal_email_id?: string | null
-          dealer_principal_firstname?: string | null
-          dealer_principal_kyc?: string | null
-          dealer_principal_kyc_doc?: string | null
-          dealer_principal_lastname?: string | null
-          dealer_principal_phone_number?: string | null
-          dealer_principal_photo?: string | null
-          district?: string | null
-          emailpermissions?: boolean | null
-          employee_id?: string | null
-          id?: string
-          ifsc_code?: string | null
-          landmark?: string | null
-          misp_agreement_doc?: string | null
-          mobilepermissions?: boolean | null
-          org_id?: string
-          override_percentage?: number | null
-          percentage?: number | null
-          pincode?: string | null
-          reporting_manager_id?: string | null
-          reporting_manager_name?: string | null
-          sales_person_educational_certificate?: string | null
-          sales_person_educational_certificate_doc?: string | null
-          sales_person_email_id?: string | null
-          sales_person_firstname?: string | null
-          sales_person_kyc?: string | null
-          sales_person_kyc_doc?: string | null
-          sales_person_lastname?: string | null
-          sales_person_mobile_number?: string | null
-          sales_person_photo?: string | null
-          state?: string | null
-          type_of_dealer?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "misps_commission_tier_id_fkey"
-            columns: ["commission_tier_id"]
-            isOneToOne: false
-            referencedRelation: "commission_tiers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "misps_employee_id_fkey"
+            foreignKeyName: "exit_interviews_employee_id_fkey"
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "misps_org_id_fkey"
-            columns: ["org_id"]
+            foreignKeyName: "exit_interviews_employee_id_fkey"
+            columns: ["employee_id"]
             isOneToOne: false
-            referencedRelation: "organizations"
+            referencedRelation: "group_employee_view"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "misps_reporting_manager_id_fkey"
-            columns: ["reporting_manager_id"]
+            foreignKeyName: "exit_interviews_interviewed_by_fkey"
+            columns: ["interviewed_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exit_interviews_interviewed_by_fkey"
+            columns: ["interviewed_by"]
             isOneToOne: false
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "exit_interviews_interviewed_by_fkey"
+            columns: ["interviewed_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exit_interviews_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "exit_interviews_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exit_interviews_separation_id_fkey"
+            columns: ["separation_id"]
+            isOneToOne: false
+            referencedRelation: "separation_requests"
+            referencedColumns: ["id"]
+          },
         ]
       }
-      motor_payout_grid: {
+      exit_tasks: {
         Row: {
-          bonus_commission_rate: number | null
-          business_type_id: number | null
-          cc_range: string | null
-          commission_rate: number
-          coverage_type_id: number | null
-          created_at: string | null
+          assigned_to: string | null
+          completed_on: string | null
+          created_at: string
+          due_date: string | null
+          id: string
+          notes: string | null
+          org_id: string
+          separation_id: string
+          status: string | null
+          title: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          completed_on?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          notes?: string | null
+          org_id: string
+          separation_id: string
+          status?: string | null
+          title: string
+        }
+        Update: {
+          assigned_to?: string | null
+          completed_on?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          notes?: string | null
+          org_id?: string
+          separation_id?: string
+          status?: string | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exit_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exit_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exit_tasks_assigned_to_fkey"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exit_tasks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "exit_tasks_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exit_tasks_separation_id_fkey"
+            columns: ["separation_id"]
+            isOneToOne: false
+            referencedRelation: "separation_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      goals: {
+        Row: {
+          created_at: string
           created_by: string | null
-          effective_from: string
-          effective_to: string | null
-          fuel_type_id: number | null
-          gvw_range: string | null
-          gwp_slab: string | null
+          cycle_id: string | null
+          description: string | null
+          employee_id: string
+          id: string
+          org_id: string
+          progress: number | null
+          status: string | null
+          target: string | null
+          title: string
+          updated_at: string
+          weightage: number | null
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          cycle_id?: string | null
+          description?: string | null
+          employee_id: string
+          id?: string
+          org_id: string
+          progress?: number | null
+          status?: string | null
+          target?: string | null
+          title: string
+          updated_at?: string
+          weightage?: number | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          cycle_id?: string | null
+          description?: string | null
+          employee_id?: string
+          id?: string
+          org_id?: string
+          progress?: number | null
+          status?: string | null
+          target?: string | null
+          title?: string
+          updated_at?: string
+          weightage?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "goals_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goals_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goals_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goals_cycle_id_fkey"
+            columns: ["cycle_id"]
+            isOneToOne: false
+            referencedRelation: "performance_cycles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goals_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goals_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goals_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "goals_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "goals_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_announcements: {
+        Row: {
+          body: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          group_id: string
+          id: string
+          is_pinned: boolean | null
+          published_at: string | null
+          target_orgs: string[] | null
+          title: string
+          type: string | null
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          group_id: string
+          id?: string
+          is_pinned?: boolean | null
+          published_at?: string | null
+          target_orgs?: string[] | null
+          title: string
+          type?: string | null
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          group_id?: string
+          id?: string
+          is_pinned?: boolean | null
+          published_at?: string | null
+          target_orgs?: string[] | null
+          title?: string
+          type?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_announcements_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_billing_invoices: {
+        Row: {
+          breakdown: Json
+          created_at: string
+          due_date: string | null
+          group_id: string
+          gst_amount: number | null
+          gst_percent: number
+          id: string
+          invoice_number: string
+          month: number
+          paid_at: string | null
+          phonepe_order_id: string | null
+          phonepe_payment_id: string | null
+          status: string | null
+          subtotal: number
+          total_amount: number | null
+          year: number
+        }
+        Insert: {
+          breakdown?: Json
+          created_at?: string
+          due_date?: string | null
+          group_id: string
+          gst_amount?: number | null
+          gst_percent?: number
+          id?: string
+          invoice_number: string
+          month: number
+          paid_at?: string | null
+          phonepe_order_id?: string | null
+          phonepe_payment_id?: string | null
+          status?: string | null
+          subtotal?: number
+          total_amount?: number | null
+          year: number
+        }
+        Update: {
+          breakdown?: Json
+          created_at?: string
+          due_date?: string | null
+          group_id?: string
+          gst_amount?: number | null
+          gst_percent?: number
+          id?: string
+          invoice_number?: string
+          month?: number
+          paid_at?: string | null
+          phonepe_order_id?: string | null
+          phonepe_payment_id?: string | null
+          status?: string | null
+          subtotal?: number
+          total_amount?: number | null
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_billing_invoices_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_holidays: {
+        Row: {
+          applicable_to: string[] | null
+          created_at: string
+          date: string
+          group_id: string
+          holiday_type: string | null
+          id: string
+          name: string
+        }
+        Insert: {
+          applicable_to?: string[] | null
+          created_at?: string
+          date: string
+          group_id: string
+          holiday_type?: string | null
+          id?: string
+          name: string
+        }
+        Update: {
+          applicable_to?: string[] | null
+          created_at?: string
+          date?: string
+          group_id?: string
+          holiday_type?: string | null
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_holidays_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_leave_types: {
+        Row: {
+          applicable_to: string[] | null
+          carry_forward: boolean | null
+          code: string
+          created_at: string
+          days_per_year: number
+          group_id: string
+          id: string
+          is_paid: boolean | null
+          max_carry_forward: number | null
+          name: string
+        }
+        Insert: {
+          applicable_to?: string[] | null
+          carry_forward?: boolean | null
+          code: string
+          created_at?: string
+          days_per_year: number
+          group_id: string
+          id?: string
+          is_paid?: boolean | null
+          max_carry_forward?: number | null
+          name: string
+        }
+        Update: {
+          applicable_to?: string[] | null
+          carry_forward?: boolean | null
+          code?: string
+          created_at?: string
+          days_per_year?: number
+          group_id?: string
+          id?: string
+          is_paid?: boolean | null
+          max_carry_forward?: number | null
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_leave_types_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_salary_structures: {
+        Row: {
+          applicable_to: string[] | null
+          components: Json
+          created_at: string
+          group_id: string
+          id: string
+          name: string
+        }
+        Insert: {
+          applicable_to?: string[] | null
+          components: Json
+          created_at?: string
+          group_id: string
+          id?: string
+          name: string
+        }
+        Update: {
+          applicable_to?: string[] | null
+          components?: Json
+          created_at?: string
+          group_id?: string
+          id?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_salary_structures_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_users: {
+        Row: {
+          created_at: string
+          group_id: string
+          home_org_id: string | null
+          id: string
+          invited_by: string | null
+          is_active: boolean | null
+          role: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          group_id: string
+          home_org_id?: string | null
+          id?: string
+          invited_by?: string | null
+          is_active?: boolean | null
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          group_id?: string
+          home_org_id?: string | null
+          id?: string
+          invited_by?: string | null
+          is_active?: boolean | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_users_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_users_home_org_id_fkey"
+            columns: ["home_org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "group_users_home_org_id_fkey"
+            columns: ["home_org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      holidays: {
+        Row: {
+          created_at: string
+          date: string
+          id: string
+          name: string
+          org_id: string
+          type: string | null
+        }
+        Insert: {
+          created_at?: string
+          date: string
+          id?: string
+          name: string
+          org_id: string
+          type?: string | null
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          id?: string
+          name?: string
+          org_id?: string
+          type?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "holidays_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "holidays_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leave_balances: {
+        Row: {
+          allocated: number
+          balance: number | null
+          carried_forward: number
+          employee_id: string
+          id: string
+          leave_type_id: string
+          org_id: string
+          updated_at: string
+          used: number
+          year: number
+        }
+        Insert: {
+          allocated?: number
+          balance?: number | null
+          carried_forward?: number
+          employee_id: string
+          id?: string
+          leave_type_id: string
+          org_id: string
+          updated_at?: string
+          used?: number
+          year: number
+        }
+        Update: {
+          allocated?: number
+          balance?: number | null
+          carried_forward?: number
+          employee_id?: string
+          id?: string
+          leave_type_id?: string
+          org_id?: string
+          updated_at?: string
+          used?: number
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leave_balances_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_balances_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_balances_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_balances_leave_type_id_fkey"
+            columns: ["leave_type_id"]
+            isOneToOne: false
+            referencedRelation: "leave_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_balances_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "leave_balances_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leave_requests: {
+        Row: {
+          actioned_by: string | null
+          actioned_on: string | null
+          applied_on: string | null
+          comp_off_attendance_id: string | null
+          created_at: string
+          days_requested: number
+          document_url: string | null
+          employee_id: string
+          from_date: string
+          half_day_session: string | null
+          id: string
+          leave_type_id: string
+          notified_manager: boolean | null
+          org_id: string
+          reason: string | null
+          rejection_note: string | null
+          sandwich_days_added: number | null
+          sandwich_rule_applied: boolean | null
+          status: string | null
+          to_date: string
+          updated_at: string
+        }
+        Insert: {
+          actioned_by?: string | null
+          actioned_on?: string | null
+          applied_on?: string | null
+          comp_off_attendance_id?: string | null
+          created_at?: string
+          days_requested: number
+          document_url?: string | null
+          employee_id: string
+          from_date: string
+          half_day_session?: string | null
+          id?: string
+          leave_type_id: string
+          notified_manager?: boolean | null
+          org_id: string
+          reason?: string | null
+          rejection_note?: string | null
+          sandwich_days_added?: number | null
+          sandwich_rule_applied?: boolean | null
+          status?: string | null
+          to_date: string
+          updated_at?: string
+        }
+        Update: {
+          actioned_by?: string | null
+          actioned_on?: string | null
+          applied_on?: string | null
+          comp_off_attendance_id?: string | null
+          created_at?: string
+          days_requested?: number
+          document_url?: string | null
+          employee_id?: string
+          from_date?: string
+          half_day_session?: string | null
+          id?: string
+          leave_type_id?: string
+          notified_manager?: boolean | null
+          org_id?: string
+          reason?: string | null
+          rejection_note?: string | null
+          sandwich_days_added?: number | null
+          sandwich_rule_applied?: boolean | null
+          status?: string | null
+          to_date?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leave_requests_actioned_by_fkey"
+            columns: ["actioned_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_actioned_by_fkey"
+            columns: ["actioned_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_actioned_by_fkey"
+            columns: ["actioned_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_comp_off_attendance_id_fkey"
+            columns: ["comp_off_attendance_id"]
+            isOneToOne: false
+            referencedRelation: "attendance_logs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_leave_type_id_fkey"
+            columns: ["leave_type_id"]
+            isOneToOne: false
+            referencedRelation: "leave_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "leave_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leave_types: {
+        Row: {
+          applicable_gender: string | null
+          carry_forward: boolean | null
+          code: string
+          created_at: string
+          days_per_year: number
+          id: string
+          is_paid: boolean | null
+          max_carry_forward: number | null
+          max_days: number | null
+          min_days: number | null
+          name: string
+          org_id: string
+          requires_document: boolean | null
+        }
+        Insert: {
+          applicable_gender?: string | null
+          carry_forward?: boolean | null
+          code: string
+          created_at?: string
+          days_per_year: number
+          id?: string
+          is_paid?: boolean | null
+          max_carry_forward?: number | null
+          max_days?: number | null
+          min_days?: number | null
+          name: string
+          org_id: string
+          requires_document?: boolean | null
+        }
+        Update: {
+          applicable_gender?: string | null
+          carry_forward?: boolean | null
+          code?: string
+          created_at?: string
+          days_per_year?: number
+          id?: string
+          is_paid?: boolean | null
+          max_carry_forward?: number | null
+          max_days?: number | null
+          min_days?: number | null
+          name?: string
+          org_id?: string
+          requires_document?: boolean | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leave_types_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "leave_types_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      loan_repayments: {
+        Row: {
+          amount: number
+          created_at: string
+          employee_id: string
+          id: string
+          loan_id: string
+          month: number
+          org_id: string
+          payment_date: string | null
+          payslip_id: string | null
+          status: string | null
+          year: number
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          employee_id: string
+          id?: string
+          loan_id: string
+          month: number
+          org_id: string
+          payment_date?: string | null
+          payslip_id?: string | null
+          status?: string | null
+          year: number
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          employee_id?: string
+          id?: string
+          loan_id?: string
+          month?: number
+          org_id?: string
+          payment_date?: string | null
+          payslip_id?: string | null
+          status?: string | null
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loan_repayments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_repayments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_repayments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_repayments_loan_id_fkey"
+            columns: ["loan_id"]
+            isOneToOne: false
+            referencedRelation: "employee_loans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_repayments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "loan_repayments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loan_repayments_payslip_id_fkey"
+            columns: ["payslip_id"]
+            isOneToOne: false
+            referencedRelation: "payslips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      onboarding_checklist_items: {
+        Row: {
+          assigned_to_role: string | null
+          checklist_id: string
+          created_at: string
+          description: string | null
+          display_order: number | null
+          due_day_offset: number | null
+          id: string
+          is_mandatory: boolean | null
+          org_id: string
+          requires_document: boolean | null
+          title: string
+        }
+        Insert: {
+          assigned_to_role?: string | null
+          checklist_id: string
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          due_day_offset?: number | null
+          id?: string
+          is_mandatory?: boolean | null
+          org_id: string
+          requires_document?: boolean | null
+          title: string
+        }
+        Update: {
+          assigned_to_role?: string | null
+          checklist_id?: string
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          due_day_offset?: number | null
+          id?: string
+          is_mandatory?: boolean | null
+          org_id?: string
+          requires_document?: boolean | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onboarding_checklist_items_checklist_id_fkey"
+            columns: ["checklist_id"]
+            isOneToOne: false
+            referencedRelation: "onboarding_checklists"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onboarding_checklist_items_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "onboarding_checklist_items_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      onboarding_checklists: {
+        Row: {
+          created_at: string
+          department_id: string | null
+          employment_type: string | null
           id: string
           is_active: boolean | null
-          max_premium: number | null
-          mcv_type: string | null
-          min_premium: number | null
-          ncb_percentage: number | null
+          name: string
           org_id: string
-          pcv_type: string | null
-          product_subtype: string
-          product_type: string
-          product_type_id: string | null
-          provider: string
-          provider_id: string | null
-          reward_rate: number | null
-          rto_location: string | null
-          total_rate: number | null
-          updated_at: string | null
-          updated_by: string | null
-          vehicle_make: string | null
-          vehicle_type_id: number | null
-          version_no: number
         }
         Insert: {
-          bonus_commission_rate?: number | null
-          business_type_id?: number | null
-          cc_range?: string | null
-          commission_rate: number
-          coverage_type_id?: number | null
-          created_at?: string | null
-          created_by?: string | null
-          effective_from?: string
-          effective_to?: string | null
-          fuel_type_id?: number | null
-          gvw_range?: string | null
-          gwp_slab?: string | null
+          created_at?: string
+          department_id?: string | null
+          employment_type?: string | null
           id?: string
           is_active?: boolean | null
-          max_premium?: number | null
-          mcv_type?: string | null
-          min_premium?: number | null
-          ncb_percentage?: number | null
+          name: string
           org_id: string
-          pcv_type?: string | null
-          product_subtype: string
-          product_type: string
-          product_type_id?: string | null
-          provider: string
-          provider_id?: string | null
-          reward_rate?: number | null
-          rto_location?: string | null
-          total_rate?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
-          vehicle_make?: string | null
-          vehicle_type_id?: number | null
-          version_no?: number
         }
         Update: {
-          bonus_commission_rate?: number | null
-          business_type_id?: number | null
-          cc_range?: string | null
-          commission_rate?: number
-          coverage_type_id?: number | null
-          created_at?: string | null
-          created_by?: string | null
-          effective_from?: string
-          effective_to?: string | null
-          fuel_type_id?: number | null
-          gvw_range?: string | null
-          gwp_slab?: string | null
+          created_at?: string
+          department_id?: string | null
+          employment_type?: string | null
           id?: string
           is_active?: boolean | null
-          max_premium?: number | null
-          mcv_type?: string | null
-          min_premium?: number | null
-          ncb_percentage?: number | null
+          name?: string
           org_id?: string
-          pcv_type?: string | null
-          product_subtype?: string
-          product_type?: string
-          product_type_id?: string | null
-          provider?: string
-          provider_id?: string | null
-          reward_rate?: number | null
-          rto_location?: string | null
-          total_rate?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
-          vehicle_make?: string | null
-          vehicle_type_id?: number | null
-          version_no?: number
         }
         Relationships: [
           {
-            foreignKeyName: "motor_payout_grid_coverage_type_id_fkey"
-            columns: ["coverage_type_id"]
+            foreignKeyName: "onboarding_checklists_department_id_fkey"
+            columns: ["department_id"]
             isOneToOne: false
-            referencedRelation: "coverage_types"
+            referencedRelation: "departments"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "motor_payout_grid_fuel_type_id_fkey"
-            columns: ["fuel_type_id"]
+            foreignKeyName: "onboarding_checklists_org_id_fkey"
+            columns: ["org_id"]
             isOneToOne: false
-            referencedRelation: "fuel_types"
-            referencedColumns: ["id"]
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
           },
           {
-            foreignKeyName: "motor_payout_grid_vehicle_type_id_fkey"
-            columns: ["vehicle_type_id"]
+            foreignKeyName: "onboarding_checklists_org_id_fkey"
+            columns: ["org_id"]
             isOneToOne: false
-            referencedRelation: "vehicle_types"
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
       }
-      motor_policy_details: {
+      org_settings: {
         Row: {
-          created_at: string | null
-          idv: number | null
-          ncb: number | null
-          policy_id: string
-          policy_sub_type: string | null
-          policy_type: string | null
-          previous_claim: boolean | null
-          previous_insurer_name: string | null
-          previous_policy_number: string | null
-          updated_at: string | null
-          vehicle_id: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          idv?: number | null
-          ncb?: number | null
-          policy_id: string
-          policy_sub_type?: string | null
-          policy_type?: string | null
-          previous_claim?: boolean | null
-          previous_insurer_name?: string | null
-          previous_policy_number?: string | null
-          updated_at?: string | null
-          vehicle_id?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          idv?: number | null
-          ncb?: number | null
-          policy_id?: string
-          policy_sub_type?: string | null
-          policy_type?: string | null
-          previous_claim?: boolean | null
-          previous_insurer_name?: string | null
-          previous_policy_number?: string | null
-          updated_at?: string | null
-          vehicle_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "motor_policy_details_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: true
-            referencedRelation: "policies"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "motor_policy_details_policy_id_fkey"
-            columns: ["policy_id"]
-            isOneToOne: true
-            referencedRelation: "policy_commission_distribution_view"
-            referencedColumns: ["policy_id"]
-          },
-          {
-            foreignKeyName: "motor_policy_details_vehicle_id_fkey"
-            columns: ["vehicle_id"]
-            isOneToOne: false
-            referencedRelation: "vehicles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      org_config: {
-        Row: {
-          broker_share_percentage: number | null
-          created_at: string | null
-          default_commission_rate: number | null
-          employee_share_percentage: number | null
+          annual_leave_days: number | null
+          casual_leave_days: number | null
+          comp_off_enabled: boolean | null
+          created_at: string
+          currency: string | null
+          geo_attendance_enabled: boolean | null
+          geo_radius_meters: number | null
+          geo_strict_mode: boolean | null
+          half_day_hours: number | null
           id: string
+          late_grace_minutes: number | null
+          max_punch_accuracy_m: number | null
+          notice_period_days: number | null
           org_id: string
-          settings: Json | null
-          updated_at: string | null
+          overtime_enabled: boolean | null
+          payroll_run_day: number | null
+          probation_period_days: number | null
+          sandwich_rule_enabled: boolean | null
+          selfie_required: boolean | null
+          sick_leave_days: number | null
+          timezone: string | null
+          updated_at: string
+          wfh_punch_allowed: boolean | null
+          work_end_time: string | null
+          work_start_time: string | null
+          working_days: string[] | null
         }
         Insert: {
-          broker_share_percentage?: number | null
-          created_at?: string | null
-          default_commission_rate?: number | null
-          employee_share_percentage?: number | null
+          annual_leave_days?: number | null
+          casual_leave_days?: number | null
+          comp_off_enabled?: boolean | null
+          created_at?: string
+          currency?: string | null
+          geo_attendance_enabled?: boolean | null
+          geo_radius_meters?: number | null
+          geo_strict_mode?: boolean | null
+          half_day_hours?: number | null
           id?: string
+          late_grace_minutes?: number | null
+          max_punch_accuracy_m?: number | null
+          notice_period_days?: number | null
           org_id: string
-          settings?: Json | null
-          updated_at?: string | null
+          overtime_enabled?: boolean | null
+          payroll_run_day?: number | null
+          probation_period_days?: number | null
+          sandwich_rule_enabled?: boolean | null
+          selfie_required?: boolean | null
+          sick_leave_days?: number | null
+          timezone?: string | null
+          updated_at?: string
+          wfh_punch_allowed?: boolean | null
+          work_end_time?: string | null
+          work_start_time?: string | null
+          working_days?: string[] | null
         }
         Update: {
-          broker_share_percentage?: number | null
-          created_at?: string | null
-          default_commission_rate?: number | null
-          employee_share_percentage?: number | null
+          annual_leave_days?: number | null
+          casual_leave_days?: number | null
+          comp_off_enabled?: boolean | null
+          created_at?: string
+          currency?: string | null
+          geo_attendance_enabled?: boolean | null
+          geo_radius_meters?: number | null
+          geo_strict_mode?: boolean | null
+          half_day_hours?: number | null
           id?: string
+          late_grace_minutes?: number | null
+          max_punch_accuracy_m?: number | null
+          notice_period_days?: number | null
           org_id?: string
-          settings?: Json | null
-          updated_at?: string | null
+          overtime_enabled?: boolean | null
+          payroll_run_day?: number | null
+          probation_period_days?: number | null
+          sandwich_rule_enabled?: boolean | null
+          selfie_required?: boolean | null
+          sick_leave_days?: number | null
+          timezone?: string | null
+          updated_at?: string
+          wfh_punch_allowed?: boolean | null
+          work_end_time?: string | null
+          work_start_time?: string | null
+          working_days?: string[] | null
         }
         Relationships: [
           {
-            foreignKeyName: "org_config_org_id_fkey"
+            foreignKeyName: "org_settings_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: true
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "org_settings_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: true
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      org_users: {
+        Row: {
+          created_at: string
+          employee_id: string | null
+          id: string
+          is_active: boolean | null
+          org_id: string
+          role: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          employee_id?: string | null
+          id?: string
+          is_active?: boolean | null
+          org_id: string
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          employee_id?: string | null
+          id?: string
+          is_active?: boolean | null
+          org_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "org_users_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_users_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_users_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "org_users_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "org_users_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organization_groups: {
+        Row: {
+          address: string | null
+          billing_mode: string
+          city: string | null
+          created_at: string
+          gstin: string | null
+          id: string
+          industry: string | null
+          logo_url: string | null
+          name: string
+          pan: string | null
+          parent_org_id: string | null
+          pincode: string | null
+          plan_id: string | null
+          slug: string
+          state: string | null
+          status: string
+          trial_ends_at: string | null
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          address?: string | null
+          billing_mode?: string
+          city?: string | null
+          created_at?: string
+          gstin?: string | null
+          id?: string
+          industry?: string | null
+          logo_url?: string | null
+          name: string
+          pan?: string | null
+          parent_org_id?: string | null
+          pincode?: string | null
+          plan_id?: string | null
+          slug: string
+          state?: string | null
+          status?: string
+          trial_ends_at?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          address?: string | null
+          billing_mode?: string
+          city?: string | null
+          created_at?: string
+          gstin?: string | null
+          id?: string
+          industry?: string | null
+          logo_url?: string | null
+          name?: string
+          pan?: string | null
+          parent_org_id?: string | null
+          pincode?: string | null
+          plan_id?: string | null
+          slug?: string
+          state?: string | null
+          status?: string
+          trial_ends_at?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fk_group_parent_org"
+            columns: ["parent_org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "fk_group_parent_org"
+            columns: ["parent_org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_groups_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "subscription_plans"
             referencedColumns: ["id"]
           },
         ]
@@ -1508,395 +3087,838 @@ export type Database = {
       organizations: {
         Row: {
           address: string | null
-          annual_revenue: string | null
-          api_settings: Json | null
-          billing_address: Json | null
-          business_type: string | null
           city: string | null
-          code: string
-          compliance_info: Json | null
-          contact_email: string | null
-          contact_name: string | null
-          contact_person: Json | null
-          contact_phone: string | null
-          country: string | null
-          created_at: string | null
-          description: string | null
+          created_at: string
           email: string | null
-          employee_count: string | null
+          group_id: string | null
+          gstin: string | null
           id: string
-          industry_type: string | null
-          latitude: number | null
+          industry: string | null
+          is_group_parent: boolean | null
           logo_url: string | null
-          longitude: number | null
           name: string
+          pan: string | null
           phone: string | null
           pincode: string | null
-          registration_number: string | null
+          plan_id: string | null
+          slug: string
           state: string | null
-          status: string | null
-          subscription_plan: string | null
-          tax_id: string | null
-          updated_at: string | null
-          website: string | null
+          status: string
+          subsidiary_code: string | null
+          trial_ends_at: string | null
+          updated_at: string
         }
         Insert: {
           address?: string | null
-          annual_revenue?: string | null
-          api_settings?: Json | null
-          billing_address?: Json | null
-          business_type?: string | null
           city?: string | null
-          code: string
-          compliance_info?: Json | null
-          contact_email?: string | null
-          contact_name?: string | null
-          contact_person?: Json | null
-          contact_phone?: string | null
-          country?: string | null
-          created_at?: string | null
-          description?: string | null
+          created_at?: string
           email?: string | null
-          employee_count?: string | null
+          group_id?: string | null
+          gstin?: string | null
           id?: string
-          industry_type?: string | null
-          latitude?: number | null
+          industry?: string | null
+          is_group_parent?: boolean | null
           logo_url?: string | null
-          longitude?: number | null
           name: string
+          pan?: string | null
           phone?: string | null
           pincode?: string | null
-          registration_number?: string | null
+          plan_id?: string | null
+          slug: string
           state?: string | null
-          status?: string | null
-          subscription_plan?: string | null
-          tax_id?: string | null
-          updated_at?: string | null
-          website?: string | null
+          status?: string
+          subsidiary_code?: string | null
+          trial_ends_at?: string | null
+          updated_at?: string
         }
         Update: {
           address?: string | null
-          annual_revenue?: string | null
-          api_settings?: Json | null
-          billing_address?: Json | null
-          business_type?: string | null
           city?: string | null
-          code?: string
-          compliance_info?: Json | null
-          contact_email?: string | null
-          contact_name?: string | null
-          contact_person?: Json | null
-          contact_phone?: string | null
-          country?: string | null
-          created_at?: string | null
-          description?: string | null
+          created_at?: string
           email?: string | null
-          employee_count?: string | null
+          group_id?: string | null
+          gstin?: string | null
           id?: string
-          industry_type?: string | null
-          latitude?: number | null
+          industry?: string | null
+          is_group_parent?: boolean | null
           logo_url?: string | null
-          longitude?: number | null
           name?: string
+          pan?: string | null
           phone?: string | null
           pincode?: string | null
-          registration_number?: string | null
+          plan_id?: string | null
+          slug?: string
           state?: string | null
-          status?: string | null
-          subscription_plan?: string | null
-          tax_id?: string | null
-          updated_at?: string | null
-          website?: string | null
-        }
-        Relationships: []
-      }
-      plans: {
-        Row: {
-          created_at: string | null
-          description: string | null
-          features: Json | null
-          id: string
-          name: string
-          price_monthly: number | null
-          price_yearly: number | null
-          trial_period_days: number | null
-          updated_at: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          description?: string | null
-          features?: Json | null
-          id?: string
-          name: string
-          price_monthly?: number | null
-          price_yearly?: number | null
-          trial_period_days?: number | null
-          updated_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          description?: string | null
-          features?: Json | null
-          id?: string
-          name?: string
-          price_monthly?: number | null
-          price_yearly?: number | null
-          trial_period_days?: number | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-      policies: {
-        Row: {
-          agent_id: string | null
-          broker_company: string | null
-          created_at: string | null
-          created_by: string | null
-          customer_id: string
-          dynamic_details: Json | null
-          employee_id: string | null
-          end_date: string | null
-          gross_premium: number | null
-          gst: number | null
-          id: string
-          issue_date: string | null
-          misp_id: string | null
-          org_id: string
-          pdf_link: string | null
-          plan_name: string | null
-          policy_number: string
-          policy_status: string | null
-          posp_id: string | null
-          premium_with_gst: number | null
-          premium_without_gst: number | null
-          product_type_id: string
-          provider: string | null
-          provider_id: string | null
-          source_type: string | null
-          start_date: string | null
-          updated_at: string | null
-          updated_by: string | null
-        }
-        Insert: {
-          agent_id?: string | null
-          broker_company?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          customer_id: string
-          dynamic_details?: Json | null
-          employee_id?: string | null
-          end_date?: string | null
-          gross_premium?: number | null
-          gst?: number | null
-          id?: string
-          issue_date?: string | null
-          misp_id?: string | null
-          org_id: string
-          pdf_link?: string | null
-          plan_name?: string | null
-          policy_number: string
-          policy_status?: string | null
-          posp_id?: string | null
-          premium_with_gst?: number | null
-          premium_without_gst?: number | null
-          product_type_id: string
-          provider?: string | null
-          provider_id?: string | null
-          source_type?: string | null
-          start_date?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
-        }
-        Update: {
-          agent_id?: string | null
-          broker_company?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          customer_id?: string
-          dynamic_details?: Json | null
-          employee_id?: string | null
-          end_date?: string | null
-          gross_premium?: number | null
-          gst?: number | null
-          id?: string
-          issue_date?: string | null
-          misp_id?: string | null
-          org_id?: string
-          pdf_link?: string | null
-          plan_name?: string | null
-          policy_number?: string
-          policy_status?: string | null
-          posp_id?: string | null
-          premium_with_gst?: number | null
-          premium_without_gst?: number | null
-          product_type_id?: string
-          provider?: string | null
-          provider_id?: string | null
-          source_type?: string | null
-          start_date?: string | null
-          updated_at?: string | null
-          updated_by?: string | null
+          status?: string
+          subsidiary_code?: string | null
+          trial_ends_at?: string | null
+          updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "policies_agent_id_fkey"
-            columns: ["agent_id"]
+            foreignKeyName: "organizations_group_id_fkey"
+            columns: ["group_id"]
             isOneToOne: false
-            referencedRelation: "agents"
+            referencedRelation: "organization_groups"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_customer_id_fkey"
-            columns: ["customer_id"]
+            foreignKeyName: "organizations_plan_id_fkey"
+            columns: ["plan_id"]
             isOneToOne: false
-            referencedRelation: "customers"
+            referencedRelation: "subscription_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      overtime_logs: {
+        Row: {
+          amount: number | null
+          approved_by: string | null
+          attendance_id: string | null
+          created_at: string
+          date: string
+          employee_id: string
+          id: string
+          org_id: string
+          overtime_hours: number
+          overtime_type: string | null
+          rate_multiplier: number | null
+          status: string | null
+        }
+        Insert: {
+          amount?: number | null
+          approved_by?: string | null
+          attendance_id?: string | null
+          created_at?: string
+          date: string
+          employee_id: string
+          id?: string
+          org_id: string
+          overtime_hours: number
+          overtime_type?: string | null
+          rate_multiplier?: number | null
+          status?: string | null
+        }
+        Update: {
+          amount?: number | null
+          approved_by?: string | null
+          attendance_id?: string | null
+          created_at?: string
+          date?: string
+          employee_id?: string
+          id?: string
+          org_id?: string
+          overtime_hours?: number
+          overtime_type?: string | null
+          rate_multiplier?: number | null
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "overtime_logs_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_employee_id_fkey"
+            foreignKeyName: "overtime_logs_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "overtime_logs_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "overtime_logs_attendance_id_fkey"
+            columns: ["attendance_id"]
+            isOneToOne: false
+            referencedRelation: "attendance_logs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "overtime_logs_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "overtime_logs_employee_id_fkey"
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_misp_id_fkey"
-            columns: ["misp_id"]
+            foreignKeyName: "overtime_logs_employee_id_fkey"
+            columns: ["employee_id"]
             isOneToOne: false
-            referencedRelation: "misps"
+            referencedRelation: "group_employee_view"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_org_id_fkey"
+            foreignKeyName: "overtime_logs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "overtime_logs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_sessions: {
+        Row: {
+          amount_inr: number
+          amount_paise: number
+          created_at: string
+          expires_at: string | null
+          id: string
+          invoice_id: string
+          merchant_order_id: string
+          org_id: string
+          payment_instrument: string | null
+          phonepe_order_id: string | null
+          phonepe_payment_id: string | null
+          phonepe_state: string | null
+          raw_response: Json | null
+          redirect_url: string | null
+          status: string
+          updated_at: string | null
+        }
+        Insert: {
+          amount_inr: number
+          amount_paise: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          invoice_id: string
+          merchant_order_id: string
+          org_id: string
+          payment_instrument?: string | null
+          phonepe_order_id?: string | null
+          phonepe_payment_id?: string | null
+          phonepe_state?: string | null
+          raw_response?: Json | null
+          redirect_url?: string | null
+          status?: string
+          updated_at?: string | null
+        }
+        Update: {
+          amount_inr?: number
+          amount_paise?: number
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          invoice_id?: string
+          merchant_order_id?: string
+          org_id?: string
+          payment_instrument?: string | null
+          phonepe_order_id?: string | null
+          phonepe_payment_id?: string | null
+          phonepe_state?: string | null
+          raw_response?: Json | null
+          redirect_url?: string | null
+          status?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_sessions_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "billing_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payment_sessions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "payment_sessions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payment_webhook_events: {
+        Row: {
+          created_at: string
+          event_type: string | null
+          id: string
+          merchant_order_id: string | null
+          processed: boolean | null
+          raw_payload: Json
+        }
+        Insert: {
+          created_at?: string
+          event_type?: string | null
+          id?: string
+          merchant_order_id?: string | null
+          processed?: boolean | null
+          raw_payload: Json
+        }
+        Update: {
+          created_at?: string
+          event_type?: string | null
+          id?: string
+          merchant_order_id?: string | null
+          processed?: boolean | null
+          raw_payload?: Json
+        }
+        Relationships: []
+      }
+      payroll_runs: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          id: string
+          month: number
+          notes: string | null
+          org_id: string
+          paid_at: string | null
+          run_by: string | null
+          status: string | null
+          total_deductions: number | null
+          total_employer_pf: number | null
+          total_gross: number | null
+          total_net: number | null
+          total_tds: number | null
+          year: number
+        }
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          id?: string
+          month: number
+          notes?: string | null
+          org_id: string
+          paid_at?: string | null
+          run_by?: string | null
+          status?: string | null
+          total_deductions?: number | null
+          total_employer_pf?: number | null
+          total_gross?: number | null
+          total_net?: number | null
+          total_tds?: number | null
+          year: number
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          id?: string
+          month?: number
+          notes?: string | null
+          org_id?: string
+          paid_at?: string | null
+          run_by?: string | null
+          status?: string | null
+          total_deductions?: number | null
+          total_employer_pf?: number | null
+          total_gross?: number | null
+          total_net?: number | null
+          total_tds?: number | null
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payroll_runs_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_posp_id_fkey"
-            columns: ["posp_id"]
+            foreignKeyName: "payroll_runs_run_by_fkey"
+            columns: ["run_by"]
             isOneToOne: false
-            referencedRelation: "agents"
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_run_by_fkey"
+            columns: ["run_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payroll_runs_run_by_fkey"
+            columns: ["run_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
             referencedColumns: ["id"]
           },
         ]
       }
-      policy_commissions: {
+      payslips: {
         Row: {
-          agent_commission: number | null
-          broker_share: number | null
-          calc_date: string | null
-          commission_amount: number | null
-          commission_rate: number | null
-          commission_status: string | null
-          created_at: string | null
-          created_by: string | null
-          employee_commission: number | null
-          grid_id: string | null
-          grid_table: string | null
+          absent_deduction: number | null
+          advance_deduction: number | null
+          arrear_amount: number | null
+          basic: number | null
+          bonus: number | null
+          created_at: string
+          days_absent: number | null
+          days_leave: number | null
+          days_paid_leave: number | null
+          days_present: number | null
+          employee_id: string
+          esic_employee: number | null
+          esic_employer: number | null
+          gross_salary: number | null
+          hra: number | null
           id: string
-          insurer_commission: number | null
-          is_active: boolean | null
-          misp_commission: number | null
+          is_published: boolean | null
+          loan_deduction: number | null
+          month: number
+          net_salary: number | null
           org_id: string
-          policy_id: string
-          product_type: string | null
-          reward_amount: number | null
-          reward_rate: number | null
-          total_amount: number | null
-          updated_at: string | null
-          updated_by: string | null
+          other_deductions: number | null
+          other_earnings: number | null
+          overtime_amount: number | null
+          payroll_run_id: string
+          pdf_url: string | null
+          pf_employee: number | null
+          pf_employer: number | null
+          published_at: string | null
+          reimbursements: number | null
+          special_allowance: number | null
+          tds: number | null
+          total_deductions: number | null
+          working_days: number | null
+          year: number
         }
         Insert: {
-          agent_commission?: number | null
-          broker_share?: number | null
-          calc_date?: string | null
-          commission_amount?: number | null
-          commission_rate?: number | null
-          commission_status?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          employee_commission?: number | null
-          grid_id?: string | null
-          grid_table?: string | null
+          absent_deduction?: number | null
+          advance_deduction?: number | null
+          arrear_amount?: number | null
+          basic?: number | null
+          bonus?: number | null
+          created_at?: string
+          days_absent?: number | null
+          days_leave?: number | null
+          days_paid_leave?: number | null
+          days_present?: number | null
+          employee_id: string
+          esic_employee?: number | null
+          esic_employer?: number | null
+          gross_salary?: number | null
+          hra?: number | null
           id?: string
-          insurer_commission?: number | null
-          is_active?: boolean | null
-          misp_commission?: number | null
+          is_published?: boolean | null
+          loan_deduction?: number | null
+          month: number
+          net_salary?: number | null
           org_id: string
-          policy_id: string
-          product_type?: string | null
-          reward_amount?: number | null
-          reward_rate?: number | null
-          total_amount?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
+          other_deductions?: number | null
+          other_earnings?: number | null
+          overtime_amount?: number | null
+          payroll_run_id: string
+          pdf_url?: string | null
+          pf_employee?: number | null
+          pf_employer?: number | null
+          published_at?: string | null
+          reimbursements?: number | null
+          special_allowance?: number | null
+          tds?: number | null
+          total_deductions?: number | null
+          working_days?: number | null
+          year: number
         }
         Update: {
-          agent_commission?: number | null
-          broker_share?: number | null
-          calc_date?: string | null
-          commission_amount?: number | null
-          commission_rate?: number | null
-          commission_status?: string | null
-          created_at?: string | null
-          created_by?: string | null
-          employee_commission?: number | null
-          grid_id?: string | null
-          grid_table?: string | null
+          absent_deduction?: number | null
+          advance_deduction?: number | null
+          arrear_amount?: number | null
+          basic?: number | null
+          bonus?: number | null
+          created_at?: string
+          days_absent?: number | null
+          days_leave?: number | null
+          days_paid_leave?: number | null
+          days_present?: number | null
+          employee_id?: string
+          esic_employee?: number | null
+          esic_employer?: number | null
+          gross_salary?: number | null
+          hra?: number | null
           id?: string
-          insurer_commission?: number | null
-          is_active?: boolean | null
-          misp_commission?: number | null
+          is_published?: boolean | null
+          loan_deduction?: number | null
+          month?: number
+          net_salary?: number | null
           org_id?: string
-          policy_id?: string
-          product_type?: string | null
-          reward_amount?: number | null
-          reward_rate?: number | null
-          total_amount?: number | null
-          updated_at?: string | null
-          updated_by?: string | null
+          other_deductions?: number | null
+          other_earnings?: number | null
+          overtime_amount?: number | null
+          payroll_run_id?: string
+          pdf_url?: string | null
+          pf_employee?: number | null
+          pf_employer?: number | null
+          published_at?: string | null
+          reimbursements?: number | null
+          special_allowance?: number | null
+          tds?: number | null
+          total_deductions?: number | null
+          working_days?: number | null
+          year?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "payslips_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payslips_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payslips_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payslips_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "payslips_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payslips_payroll_run_id_fkey"
+            columns: ["payroll_run_id"]
+            isOneToOne: false
+            referencedRelation: "payroll_runs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
-      product_types: {
+      performance_cycles: {
         Row: {
-          category: string
-          code: string | null
-          created_at: string | null
+          created_at: string
+          end_date: string
+          id: string
+          name: string
+          org_id: string
+          start_date: string
+          status: string | null
+        }
+        Insert: {
+          created_at?: string
+          end_date: string
+          id?: string
+          name: string
+          org_id: string
+          start_date: string
+          status?: string | null
+        }
+        Update: {
+          created_at?: string
+          end_date?: string
+          id?: string
+          name?: string
+          org_id?: string
+          start_date?: string
+          status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "performance_cycles_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "performance_cycles_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      performance_reviews: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          cycle_id: string | null
+          employee_id: string
+          final_rating: number | null
+          id: string
+          improvement_areas: string | null
+          manager_comments: string | null
+          manager_rating: number | null
+          org_id: string
+          review_type: string | null
+          reviewer_id: string
+          self_comments: string | null
+          self_rating: number | null
+          status: string | null
+          strengths: string | null
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          cycle_id?: string | null
+          employee_id: string
+          final_rating?: number | null
+          id?: string
+          improvement_areas?: string | null
+          manager_comments?: string | null
+          manager_rating?: number | null
+          org_id: string
+          review_type?: string | null
+          reviewer_id: string
+          self_comments?: string | null
+          self_rating?: number | null
+          status?: string | null
+          strengths?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          cycle_id?: string | null
+          employee_id?: string
+          final_rating?: number | null
+          id?: string
+          improvement_areas?: string | null
+          manager_comments?: string | null
+          manager_rating?: number | null
+          org_id?: string
+          review_type?: string | null
+          reviewer_id?: string
+          self_comments?: string | null
+          self_rating?: number | null
+          status?: string | null
+          strengths?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "performance_reviews_cycle_id_fkey"
+            columns: ["cycle_id"]
+            isOneToOne: false
+            referencedRelation: "performance_cycles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "performance_reviews_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      salary_components: {
+        Row: {
+          calculation_type: string
+          created_at: string
+          display_order: number | null
+          id: string
+          is_taxable: boolean | null
+          name: string
+          org_id: string
+          structure_id: string
+          type: string
+          value: number
+        }
+        Insert: {
+          calculation_type: string
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          is_taxable?: boolean | null
+          name: string
+          org_id: string
+          structure_id: string
+          type: string
+          value: number
+        }
+        Update: {
+          calculation_type?: string
+          created_at?: string
+          display_order?: number | null
+          id?: string
+          is_taxable?: boolean | null
+          name?: string
+          org_id?: string
+          structure_id?: string
+          type?: string
+          value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "salary_components_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "salary_components_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "salary_components_structure_id_fkey"
+            columns: ["structure_id"]
+            isOneToOne: false
+            referencedRelation: "salary_structures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      salary_structures: {
+        Row: {
+          created_at: string
           description: string | null
           id: string
           is_active: boolean | null
           name: string
           org_id: string
-          updated_at: string | null
         }
         Insert: {
-          category: string
-          code?: string | null
-          created_at?: string | null
+          created_at?: string
           description?: string | null
           id?: string
           is_active?: boolean | null
           name: string
           org_id: string
-          updated_at?: string | null
         }
         Update: {
-          category?: string
-          code?: string | null
-          created_at?: string | null
+          created_at?: string
           description?: string | null
           id?: string
           is_active?: boolean | null
           name?: string
           org_id?: string
-          updated_at?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "product_types_org_id_fkey"
+            foreignKeyName: "salary_structures_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "salary_structures_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -1904,46 +3926,107 @@ export type Database = {
           },
         ]
       }
-      profiles: {
+      separation_requests: {
         Row: {
-          created_at: string | null
-          department: string | null
-          email: string | null
-          full_name: string | null
+          actioned_by: string | null
+          actioned_on: string | null
+          created_at: string
+          employee_id: string
           id: string
-          org_id: string | null
-          primary_org_id: string | null
-          role: string
-          sub_department: string | null
-          updated_at: string | null
+          last_working_day: string | null
+          notice_period_days: number | null
+          notice_waived: boolean | null
+          org_id: string
+          reason: string | null
+          requested_date: string
+          separation_type: string
+          status: string | null
+          updated_at: string
         }
         Insert: {
-          created_at?: string | null
-          department?: string | null
-          email?: string | null
-          full_name?: string | null
-          id: string
-          org_id?: string | null
-          primary_org_id?: string | null
-          role: string
-          sub_department?: string | null
-          updated_at?: string | null
+          actioned_by?: string | null
+          actioned_on?: string | null
+          created_at?: string
+          employee_id: string
+          id?: string
+          last_working_day?: string | null
+          notice_period_days?: number | null
+          notice_waived?: boolean | null
+          org_id: string
+          reason?: string | null
+          requested_date: string
+          separation_type: string
+          status?: string | null
+          updated_at?: string
         }
         Update: {
-          created_at?: string | null
-          department?: string | null
-          email?: string | null
-          full_name?: string | null
+          actioned_by?: string | null
+          actioned_on?: string | null
+          created_at?: string
+          employee_id?: string
           id?: string
-          org_id?: string | null
-          primary_org_id?: string | null
-          role?: string
-          sub_department?: string | null
-          updated_at?: string | null
+          last_working_day?: string | null
+          notice_period_days?: number | null
+          notice_waived?: boolean | null
+          org_id?: string
+          reason?: string | null
+          requested_date?: string
+          separation_type?: string
+          status?: string | null
+          updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "profiles_org_id_fkey"
+            foreignKeyName: "separation_requests_actioned_by_fkey"
+            columns: ["actioned_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "separation_requests_actioned_by_fkey"
+            columns: ["actioned_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "separation_requests_actioned_by_fkey"
+            columns: ["actioned_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "separation_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "separation_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "separation_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "separation_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "separation_requests_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -1951,564 +4034,484 @@ export type Database = {
           },
         ]
       }
-      providers: {
+      shift_assignments: {
         Row: {
-          code: string
-          created_at: string | null
-          id: string
-          is_active: boolean | null
-          name: string
-          org_id: string
-          provider_type: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          code: string
-          created_at?: string | null
-          id?: string
-          is_active?: boolean | null
-          name: string
-          org_id: string
-          provider_type?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          code?: string
-          created_at?: string | null
-          id?: string
-          is_active?: boolean | null
-          name?: string
-          org_id?: string
-          provider_type?: string | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-      revenue_table: {
-        Row: {
-          agent_commission: number | null
-          agent_id: string | null
-          agent_name: string | null
-          base_rate: number | null
-          bonus_rate: number | null
-          broker_share: number | null
-          calc_date: string | null
-          commission_status: string | null
-          created_at: string | null
-          customer_name: string | null
-          employee_commission: number | null
-          employee_id: string | null
-          employee_name: string | null
-          id: string
-          insurer_commission: number | null
-          misp_commission: number | null
-          misp_id: string | null
-          misp_name: string | null
-          org_id: string | null
-          policy_id: string | null
-          policy_number: string | null
-          premium: number | null
-          product_type: string | null
-          provider: string | null
-          reporting_employee_commission: number | null
-          reporting_employee_id: string | null
-          reporting_employee_name: string | null
-          reward_rate: number | null
-          source_type: string | null
-          total_rate: number | null
-          updated_at: string | null
-        }
-        Insert: {
-          agent_commission?: number | null
-          agent_id?: string | null
-          agent_name?: string | null
-          base_rate?: number | null
-          bonus_rate?: number | null
-          broker_share?: number | null
-          calc_date?: string | null
-          commission_status?: string | null
-          created_at?: string | null
-          customer_name?: string | null
-          employee_commission?: number | null
-          employee_id?: string | null
-          employee_name?: string | null
-          id?: string
-          insurer_commission?: number | null
-          misp_commission?: number | null
-          misp_id?: string | null
-          misp_name?: string | null
-          org_id?: string | null
-          policy_id?: string | null
-          policy_number?: string | null
-          premium?: number | null
-          product_type?: string | null
-          provider?: string | null
-          reporting_employee_commission?: number | null
-          reporting_employee_id?: string | null
-          reporting_employee_name?: string | null
-          reward_rate?: number | null
-          source_type?: string | null
-          total_rate?: number | null
-          updated_at?: string | null
-        }
-        Update: {
-          agent_commission?: number | null
-          agent_id?: string | null
-          agent_name?: string | null
-          base_rate?: number | null
-          bonus_rate?: number | null
-          broker_share?: number | null
-          calc_date?: string | null
-          commission_status?: string | null
-          created_at?: string | null
-          customer_name?: string | null
-          employee_commission?: number | null
-          employee_id?: string | null
-          employee_name?: string | null
-          id?: string
-          insurer_commission?: number | null
-          misp_commission?: number | null
-          misp_id?: string | null
-          misp_name?: string | null
-          org_id?: string | null
-          policy_id?: string | null
-          policy_number?: string | null
-          premium?: number | null
-          product_type?: string | null
-          provider?: string | null
-          reporting_employee_commission?: number | null
-          reporting_employee_id?: string | null
-          reporting_employee_name?: string | null
-          reward_rate?: number | null
-          source_type?: string | null
-          total_rate?: number | null
-          updated_at?: string | null
-        }
-        Relationships: []
-      }
-      subscription_requests: {
-        Row: {
-          created_at: string | null
+          created_at: string
           created_by: string | null
+          employee_id: string
+          from_date: string
           id: string
-          notes: string | null
           org_id: string
-          requested_plan_id: string
-          reviewed_at: string | null
-          reviewed_by: string | null
-          status: string
-          updated_at: string | null
+          shift_id: string
+          to_date: string | null
         }
         Insert: {
-          created_at?: string | null
+          created_at?: string
           created_by?: string | null
+          employee_id: string
+          from_date: string
           id?: string
-          notes?: string | null
           org_id: string
-          requested_plan_id: string
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          status?: string
-          updated_at?: string | null
+          shift_id: string
+          to_date?: string | null
         }
         Update: {
-          created_at?: string | null
+          created_at?: string
           created_by?: string | null
-          id?: string
-          notes?: string | null
-          org_id?: string
-          requested_plan_id?: string
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          status?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "subscription_requests_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "subscription_requests_requested_plan_id_fkey"
-            columns: ["requested_plan_id"]
-            isOneToOne: false
-            referencedRelation: "plans"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      subscription_upgrade_requests: {
-        Row: {
-          attachment_urls: string[] | null
-          created_at: string | null
-          created_by: string
-          current_plan_id: string
-          id: string
-          justification: string | null
-          org_id: string
-          requested_plan_id: string
-          reviewed_by: string | null
-          status: string
-          updated_at: string | null
-        }
-        Insert: {
-          attachment_urls?: string[] | null
-          created_at?: string | null
-          created_by: string
-          current_plan_id: string
-          id?: string
-          justification?: string | null
-          org_id: string
-          requested_plan_id: string
-          reviewed_by?: string | null
-          status?: string
-          updated_at?: string | null
-        }
-        Update: {
-          attachment_urls?: string[] | null
-          created_at?: string | null
-          created_by?: string
-          current_plan_id?: string
-          id?: string
-          justification?: string | null
-          org_id?: string
-          requested_plan_id?: string
-          reviewed_by?: string | null
-          status?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "subscription_upgrade_requests_current_plan_id_fkey"
-            columns: ["current_plan_id"]
-            isOneToOne: false
-            referencedRelation: "plans"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "subscription_upgrade_requests_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "subscription_upgrade_requests_requested_plan_id_fkey"
-            columns: ["requested_plan_id"]
-            isOneToOne: false
-            referencedRelation: "plans"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      subscriptions: {
-        Row: {
-          cancel_at: string | null
-          created_at: string | null
-          end_date: string | null
-          id: string
-          org_id: string
-          plan_id: string
-          start_date: string
-          status: string
-          trial_end: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          cancel_at?: string | null
-          created_at?: string | null
-          end_date?: string | null
-          id?: string
-          org_id: string
-          plan_id: string
-          start_date?: string
-          status: string
-          trial_end?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          cancel_at?: string | null
-          created_at?: string | null
-          end_date?: string | null
+          employee_id?: string
+          from_date?: string
           id?: string
           org_id?: string
-          plan_id?: string
-          start_date?: string
-          status?: string
-          trial_end?: string | null
-          updated_at?: string | null
+          shift_id?: string
+          to_date?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "subscriptions_org_id_fkey"
+            foreignKeyName: "shift_assignments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shift_assignments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shift_assignments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shift_assignments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shift_assignments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shift_assignments_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shift_assignments_org_id_fkey"
             columns: ["org_id"]
-            isOneToOne: true
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "shift_assignments_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "subscriptions_plan_id_fkey"
-            columns: ["plan_id"]
+            foreignKeyName: "shift_assignments_shift_id_fkey"
+            columns: ["shift_id"]
             isOneToOne: false
-            referencedRelation: "plans"
+            referencedRelation: "shifts"
             referencedColumns: ["id"]
           },
         ]
       }
-      user_organizations: {
+      shifts: {
         Row: {
-          org_id: string
-          role: string | null
-          user_id: string
-        }
-        Insert: {
-          org_id: string
-          role?: string | null
-          user_id: string
-        }
-        Update: {
-          org_id?: string
-          role?: string | null
-          user_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "user_organizations_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      user_sessions: {
-        Row: {
-          device: string | null
-          id: number
-          ip_address: string | null
-          login_at: string | null
-          logout_at: string | null
-          session_token: string | null
-          user_id: string | null
-        }
-        Insert: {
-          device?: string | null
-          id?: number
-          ip_address?: string | null
-          login_at?: string | null
-          logout_at?: string | null
-          session_token?: string | null
-          user_id?: string | null
-        }
-        Update: {
-          device?: string | null
-          id?: number
-          ip_address?: string | null
-          login_at?: string | null
-          logout_at?: string | null
-          session_token?: string | null
-          user_id?: string | null
-        }
-        Relationships: []
-      }
-      users: {
-        Row: {
-          created_at: string | null
-          email: string
-          full_name: string
+          color: string | null
+          created_at: string
+          end_time: string
+          grace_minutes: number | null
           id: string
-          org_id: string | null
-          role: string
-          updated_at: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          email: string
-          full_name: string
-          id: string
-          org_id?: string | null
-          role: string
-          updated_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          email?: string
-          full_name?: string
-          id?: string
-          org_id?: string | null
-          role?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "users_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      vehicle_types: {
-        Row: {
-          code: string
-          id: number
           is_active: boolean | null
+          is_night_shift: boolean | null
           name: string
+          org_id: string
+          start_time: string
+        }
+        Insert: {
+          color?: string | null
+          created_at?: string
+          end_time: string
+          grace_minutes?: number | null
+          id?: string
+          is_active?: boolean | null
+          is_night_shift?: boolean | null
+          name: string
+          org_id: string
+          start_time: string
+        }
+        Update: {
+          color?: string | null
+          created_at?: string
+          end_time?: string
+          grace_minutes?: number | null
+          id?: string
+          is_active?: boolean | null
+          is_night_shift?: boolean | null
+          name?: string
+          org_id?: string
+          start_time?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "shifts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "shifts_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscription_plans: {
+        Row: {
+          code: string
+          created_at: string
+          features: Json | null
+          id: string
+          is_active: boolean | null
+          max_employees: number | null
+          min_billing_amount: number
+          name: string
+          rate_per_day: number
         }
         Insert: {
           code: string
-          id?: number
+          created_at?: string
+          features?: Json | null
+          id?: string
           is_active?: boolean | null
+          max_employees?: number | null
+          min_billing_amount?: number
           name: string
+          rate_per_day?: number
         }
         Update: {
           code?: string
-          id?: number
+          created_at?: string
+          features?: Json | null
+          id?: string
           is_active?: boolean | null
+          max_employees?: number | null
+          min_billing_amount?: number
           name?: string
+          rate_per_day?: number
         }
         Relationships: []
-      }
-      vehicles: {
-        Row: {
-          body_type: string | null
-          cc: number | null
-          chassis_number: string | null
-          created_at: string | null
-          customer_id: string | null
-          engine_number: string | null
-          fuel_type: string | null
-          id: string
-          make: string | null
-          manufacture_date: string | null
-          model: string | null
-          org_id: string
-          permit_type: string | null
-          registration_date: string | null
-          registration_number: string | null
-          updated_at: string | null
-          variant: string | null
-        }
-        Insert: {
-          body_type?: string | null
-          cc?: number | null
-          chassis_number?: string | null
-          created_at?: string | null
-          customer_id?: string | null
-          engine_number?: string | null
-          fuel_type?: string | null
-          id?: string
-          make?: string | null
-          manufacture_date?: string | null
-          model?: string | null
-          org_id: string
-          permit_type?: string | null
-          registration_date?: string | null
-          registration_number?: string | null
-          updated_at?: string | null
-          variant?: string | null
-        }
-        Update: {
-          body_type?: string | null
-          cc?: number | null
-          chassis_number?: string | null
-          created_at?: string | null
-          customer_id?: string | null
-          engine_number?: string | null
-          fuel_type?: string | null
-          id?: string
-          make?: string | null
-          manufacture_date?: string | null
-          model?: string | null
-          org_id?: string
-          permit_type?: string | null
-          registration_date?: string | null
-          registration_number?: string | null
-          updated_at?: string | null
-          variant?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "vehicles_customer_id_fkey"
-            columns: ["customer_id"]
-            isOneToOne: false
-            referencedRelation: "customers"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "vehicles_org_id_fkey"
-            columns: ["org_id"]
-            isOneToOne: false
-            referencedRelation: "organizations"
-            referencedColumns: ["id"]
-          },
-        ]
       }
     }
     Views: {
-      policy_commission_distribution_view: {
+      employee_snapshot: {
         Row: {
-          agent_commission: number | null
-          agent_id: string | null
-          agent_name: string | null
-          broker_share: number | null
-          calc_date: string | null
-          commission_amount: number | null
-          commission_rate: number | null
-          commission_status: string | null
-          created_at: string | null
-          customer_email: string | null
-          customer_name: string | null
-          customer_phone: string | null
-          employee_commission: number | null
-          employee_id: string | null
-          employee_name: string | null
-          insurer_commission: number | null
-          misp_commission: number | null
-          misp_id: string | null
-          misp_name: string | null
+          assets_assigned: number | null
+          date_of_joining: string | null
+          department: string | null
+          designation: string | null
+          email: string | null
+          employee_code: string | null
+          employment_status: string | null
+          employment_type: string | null
+          full_name: string | null
+          id: string | null
+          latest_net_salary: number | null
+          latest_rating: number | null
+          manager_name: string | null
           org_id: string | null
-          plan_name: string | null
-          policy_id: string | null
-          policy_number: string | null
-          premium_amount: number | null
-          product_name: string | null
-          product_type: string | null
-          provider: string | null
-          reward_amount: number | null
-          reward_rate: number | null
-          source_type: string | null
-          total_amount: number | null
-          updated_at: string | null
+          outstanding_loan: number | null
+          pending_leaves: number | null
+          present_this_month: number | null
+          probation_status: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "policies_agent_id_fkey"
-            columns: ["agent_id"]
+            foreignKeyName: "employees_org_id_fkey"
+            columns: ["org_id"]
             isOneToOne: false
-            referencedRelation: "agents"
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employees_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_billing_summary: {
+        Row: {
+          due_date: string | null
+          employee_count: number | null
+          group_id: string | null
+          group_name: string | null
+          gst_amount: number | null
+          invoice_number: string | null
+          invoice_status: string | null
+          month: number | null
+          org_id: string | null
+          org_name: string | null
+          paid_at: string | null
+          subsidiary_code: string | null
+          subtotal: number | null
+          total_amount: number | null
+          year: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organizations_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_employee_view: {
+        Row: {
+          aadhaar_last4: string | null
+          address_line1: string | null
+          address_line2: string | null
+          bank_account_no: string | null
+          bank_ifsc: string | null
+          bank_name: string | null
+          blood_group: string | null
+          city: string | null
+          created_at: string | null
+          date_of_birth: string | null
+          date_of_joining: string | null
+          date_of_leaving: string | null
+          department_id: string | null
+          designation_id: string | null
+          email: string | null
+          emergency_contact_name: string | null
+          emergency_contact_phone: string | null
+          emergency_contact_relation: string | null
+          employee_code: string | null
+          employee_scope: string | null
+          employment_status: string | null
+          employment_type: string | null
+          esic_number: string | null
+          exit_reason: string | null
+          first_name: string | null
+          gender: string | null
+          group_id: string | null
+          id: string | null
+          is_group_level: boolean | null
+          is_group_parent: boolean | null
+          last_name: string | null
+          manager_id: string | null
+          notice_period_days: number | null
+          org_id: string | null
+          org_name: string | null
+          pan: string | null
+          phone: string | null
+          pincode: string | null
+          probation_end_date: string | null
+          probation_status: string | null
+          profile_photo_url: string | null
+          rehire_eligible: boolean | null
+          state: string | null
+          subsidiary_code: string | null
+          uan: string | null
+          updated_at: string | null
+          user_id: string | null
+          work_location: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "employees_department_id_fkey"
+            columns: ["department_id"]
+            isOneToOne: false
+            referencedRelation: "departments"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_employee_id_fkey"
+            foreignKeyName: "employees_designation_id_fkey"
+            columns: ["designation_id"]
+            isOneToOne: false
+            referencedRelation: "designations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "organization_groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_manager_id_fkey"
+            columns: ["manager_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_manager_id_fkey"
+            columns: ["manager_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_manager_id_fkey"
+            columns: ["manager_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "employees_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "employees_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payroll_compliance_view: {
+        Row: {
+          bank_account_no: string | null
+          bank_ifsc: string | null
+          bank_name: string | null
+          basic: number | null
+          days_absent: number | null
+          days_leave: number | null
+          days_present: number | null
+          department: string | null
+          employee_code: string | null
+          employee_id: string | null
+          esic_employee: number | null
+          esic_employer: number | null
+          esic_number: string | null
+          full_name: string | null
+          gross_salary: number | null
+          month: number | null
+          net_salary: number | null
+          org_id: string | null
+          pan: string | null
+          pf_employee: number | null
+          pf_employer: number | null
+          tds: number | null
+          total_esic: number | null
+          total_pf: number | null
+          uan: string | null
+          year: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payslips_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payslips_employee_id_fkey"
             columns: ["employee_id"]
             isOneToOne: false
             referencedRelation: "employees"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_misp_id_fkey"
-            columns: ["misp_id"]
+            foreignKeyName: "payslips_employee_id_fkey"
+            columns: ["employee_id"]
             isOneToOne: false
-            referencedRelation: "misps"
+            referencedRelation: "group_employee_view"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "policies_org_id_fkey"
+            foreignKeyName: "payslips_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "payslips_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_leave_calendar: {
+        Row: {
+          days_requested: number | null
+          department: string | null
+          employee_id: string | null
+          employee_name: string | null
+          from_date: string | null
+          leave_type_code: string | null
+          leave_type_name: string | null
+          org_id: string | null
+          profile_photo_url: string | null
+          request_id: string | null
+          status: string | null
+          to_date: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "leave_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employee_snapshot"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "employees"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_employee_id_fkey"
+            columns: ["employee_id"]
+            isOneToOne: false
+            referencedRelation: "group_employee_view"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leave_requests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "group_billing_summary"
+            referencedColumns: ["org_id"]
+          },
+          {
+            foreignKeyName: "leave_requests_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -2518,343 +4521,205 @@ export type Database = {
       }
     }
     Functions: {
-      calculate_commission_amount: {
-        Args: { policy_id_param: string }
+      auto_confirm_probation: { Args: never; Returns: number }
+      bulk_seed_leave_type_balances: {
+        Args: { p_leave_type_id: string; p_org_id: string; p_year: number }
+        Returns: number
+      }
+      calculate_full_final: {
+        Args: { p_employee_id: string; p_org_id: string }
+        Returns: Json
+      }
+      carry_forward_leave_balances: {
+        Args: { p_from_year: number; p_org_id: string }
+        Returns: undefined
+      }
+      check_manager_circular: {
+        Args: { p_employee_id: string; p_new_manager_id: string }
+        Returns: boolean
+      }
+      check_payroll_readiness: {
+        Args: { p_month: number; p_org_id: string; p_year: number }
+        Returns: Json
+      }
+      complete_employee_transfer: {
+        Args: { p_transfer_id: string }
+        Returns: Json
+      }
+      create_subsidiary:
+        | {
+            Args: {
+              p_city?: string
+              p_email: string
+              p_group_id: string
+              p_gstin?: string
+              p_name: string
+              p_phone?: string
+              p_slug: string
+              p_state?: string
+              p_subsidiary_code: string
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              p_city?: string
+              p_email: string
+              p_group_id: string
+              p_gstin?: string
+              p_is_parent?: boolean
+              p_name: string
+              p_phone?: string
+              p_slug: string
+              p_state?: string
+              p_subsidiary_code: string
+            }
+            Returns: Json
+          }
+      decrement_leave_used: {
+        Args: {
+          p_days: number
+          p_employee_id: string
+          p_leave_type_id: string
+          p_org_id: string
+          p_year: number
+        }
+        Returns: undefined
+      }
+      generate_group_invoice: {
+        Args: { p_group_id: string; p_month: number; p_year: number }
+        Returns: Json
+      }
+      generate_monthly_invoices_for_all_orgs: { Args: never; Returns: number }
+      get_attrition_rate: {
+        Args: { p_months?: number; p_org_id: string }
+        Returns: Json
+      }
+      get_dashboard_stats: { Args: { p_org_id: string }; Returns: Json }
+      get_group_attendance_report: {
+        Args: { p_date?: string; p_group_id: string }
         Returns: {
-          calculation_status: string
-          commission_amount: number
-          commission_rate: number
-          premium_base: number
-          product_type: string
-          reward_amount: number
-          reward_rate: number
-          total_amount: number
-          total_rate: number
+          absent: number
+          attendance_pct: number
+          late: number
+          not_marked: number
+          on_leave: number
+          org_id: string
+          org_name: string
+          present: number
+          subsidiary_code: string
+          total_active: number
         }[]
       }
-      calculate_commission_splits: {
-        Args: { p_policy_id: string }
-        Returns: {
-          agent_commission: number
-          broker_share: number
-          employee_commission: number
-          insurer_commission: number
-          misp_commission: number
-        }[]
+      get_group_billing_summary: {
+        Args: { p_group_id: string; p_month: number; p_year: number }
+        Returns: Json
       }
-      calculate_comprehensive_commission_report: {
-        Args: { p_org_id?: string; p_policy_id?: string }
-        Returns: {
-          agent_commission: number
-          applied_tier_id: string
-          base_rate: number
-          bonus_rate: number
-          broker_share: number
-          calc_date: string
-          employee_commission: number
-          grid_id: string
-          grid_table: string
-          insurer_commission: number
-          misp_commission: number
-          plan_name: string
-          policy_id: string
-          policy_number: string
-          product_category: string
-          product_name: string
-          provider: string
-          reporting_employee_commission: number
-          reward_rate: number
-          source_type: string
-          total_rate: number
-          used_override: boolean
-        }[]
+      get_group_dashboard_stats: { Args: { p_group_id: string }; Returns: Json }
+      get_group_employees: {
+        Args: {
+          p_group_id: string
+          p_limit?: number
+          p_offset?: number
+          p_scope?: string
+          p_search?: string
+        }
+        Returns: Json
       }
-      calculate_comprehensive_commission_report_normalized: {
-        Args: { p_org_id?: string; p_policy_id?: string }
-        Returns: {
-          agent_commission: number
-          agent_name: string
-          broker_share: number
-          calc_date: string
-          commission_rate: number
-          customer_name: string
-          employee_commission: number
-          employee_name: string
-          grid_id: string
-          grid_table: string
-          gross_premium: number
-          insurer_commission: number
-          misp_commission: number
-          misp_name: string
-          plan_name: string
-          policy_id: string
-          policy_number: string
-          premium_amount: number
-          premium_with_gst: number
-          premium_without_gst: number
-          product_category: string
-          product_name: string
-          provider: string
-          reward_rate: number
-          source_type: string
-        }[]
+      get_group_org_ids: { Args: { p_group_id: string }; Returns: string[] }
+      get_invoice_payment_status: {
+        Args: { p_invoice_id: string; p_org_id: string }
+        Returns: Json
       }
-      calculate_enhanced_commission_distribution: {
-        Args: { p_policy_id: string }
-        Returns: {
-          agent_commission_amount: number
-          agent_commission_rate: number
-          broker_share_amount: number
-          broker_share_rate: number
-          calc_date: string
-          commission_status: string
-          customer_name: string
-          employee_commission_amount: number
-          employee_commission_rate: number
-          grid_source: string
-          insurer_commission_amount: number
-          insurer_commission_rate: number
-          misp_commission_amount: number
-          misp_commission_rate: number
-          policy_id: string
-          policy_number: string
-          premium_amount: number
-          product_type: string
-          provider: string
-          source_name: string
-          source_type: string
-        }[]
+      get_manager_depth: { Args: { p_employee_id: string }; Returns: number }
+      get_manager_pending_actions: {
+        Args: { p_manager_id: string; p_org_id: string }
+        Returns: Json
       }
-      calculate_enhanced_commission_distribution_updated: {
-        Args: { p_policy_id: string }
+      get_monthly_attendance_summary: {
+        Args: {
+          p_manager_id?: string
+          p_month: number
+          p_org_id: string
+          p_year: number
+        }
         Returns: {
-          agent_commission_amount: number
-          agent_commission_rate: number
-          broker_share_amount: number
-          broker_share_rate: number
-          calc_date: string
-          commission_rate: number
-          commission_status: string
-          customer_name: string
-          employee_commission_amount: number
-          employee_commission_rate: number
-          grid_source: string
-          insurer_commission_amount: number
-          misp_commission_amount: number
-          misp_commission_rate: number
-          policy_id: string
-          policy_number: string
-          premium_amount: number
-          product_type: string
-          provider: string
-          reward_rate: number
-          source_name: string
-          source_type: string
-          total_commission_rate: number
-        }[]
-      }
-      calculate_enhanced_comprehensive_commission_report: {
-        Args: { p_org_id?: string; p_policy_id?: string }
-        Returns: {
-          agent_code: string
-          agent_commission: number
-          agent_id: string
-          agent_name: string
-          base_commission_rate: number
-          bonus_commission_rate: number
-          broker_share: number
-          calc_date: string
-          channel_partner_name: string
-          commission_status: string
-          customer_name: string
+          absent: number
+          department: string
           employee_code: string
-          employee_commission: number
           employee_id: string
-          employee_name: string
-          grid_id: string
-          grid_table: string
-          insurer_commission: number
-          misp_commission: number
-          misp_id: string
-          misp_name: string
-          plan_name: string
-          policy_id: string
-          policy_number: string
-          policy_start_date: string
-          premium_amount: number
-          product_category: string
-          product_name: string
-          provider: string
-          reporting_employee_commission: number
-          reward_commission_rate: number
-          source_type: string
-          total_commission_rate: number
+          full_name: string
+          half_day: number
+          holiday: number
+          late: number
+          on_leave: number
+          present: number
+          total_hours: number
+          working_days: number
         }[]
       }
-      calculate_policy_commission_enhanced: {
-        Args: { p_policy_id: string }
-        Returns: {
-          agent_commission: number
-          broker_share: number
-          commission_rate: number
-          commission_status: string
-          employee_commission: number
-          insurer_commission: number
-          matched_grid_id: string
-          misp_commission: number
-          policy_id: string
-        }[]
-      }
-      calculate_policy_commission_with_grids: {
-        Args: { p_policy_id: string }
-        Returns: {
-          calculation_status: string
-          commission_amount: number
-          commission_rate: number
-          matched_grid_id: string
-          policy_id: string
-        }[]
-      }
-      check_user_in_org: {
-        Args: { check_org_id: string }
-        Returns: boolean
-      }
-      get_commission: {
-        Args: { p_policy_id: string }
-        Returns: {
-          commission_rate: number
-          grid_id: string
-          grid_table: string
-          policy_id: string
-          product_type: string
-          reward_rate: number
-          total_rate: number
-        }[]
-      }
-      get_commission_distribution_report: {
+      get_my_employee_id: { Args: never; Returns: string }
+      get_my_group_id: { Args: never; Returns: string }
+      get_my_group_role: { Args: never; Returns: string }
+      get_my_org_id: { Args: never; Returns: string }
+      get_my_role: { Args: never; Returns: string }
+      get_subordinate_ids: { Args: { p_manager_id: string }; Returns: string[] }
+      increment_leave_used: {
         Args: {
-          p_commission_status?: string
-          p_date_from?: string
-          p_date_to?: string
-          p_org_id?: string
-          p_product_type?: string
+          p_days: number
+          p_employee_id: string
+          p_leave_type_id: string
+          p_org_id: string
+          p_year: number
         }
-        Returns: {
-          agent_commission_amount: number
-          agent_commission_rate: number
-          broker_share_amount: number
-          broker_share_rate: number
-          calc_date: string
-          commission_status: string
-          customer_name: string
-          employee_commission_amount: number
-          employee_commission_rate: number
-          grid_source: string
-          insurer_commission_amount: number
-          insurer_commission_rate: number
-          misp_commission_amount: number
-          misp_commission_rate: number
-          policy_id: string
-          policy_number: string
-          premium_amount: number
-          product_type: string
-          provider: string
-          source_name: string
-          source_type: string
-        }[]
-      }
-      get_current_user_profile: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          created_at: string | null
-          department: string | null
-          email: string | null
-          full_name: string | null
-          id: string
-          org_id: string | null
-          primary_org_id: string | null
-          role: string
-          sub_department: string | null
-          updated_at: string | null
-        }
-      }
-      get_user_role_in_org: {
-        Args: { organization_id: string; user_uuid: string }
-        Returns: string
-      }
-      has_role: {
-        Args: { _role: string }
-        Returns: boolean
-      }
-      is_same_org: {
-        Args: { _org_id: string }
-        Returns: boolean
-      }
-      is_superadmin: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
-      }
-      is_superadmin_by_email: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
-      }
-      manual_calculate_policy_commission: {
-        Args: { p_policy_id: string }
         Returns: undefined
       }
-      persist_policy_commission: {
-        Args: { p_policy_id: string }
-        Returns: undefined
-      }
-      recalculate_all_policy_commissions: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
-      recalculate_all_policy_commissions_with_grids: {
-        Args: Record<PropertyKey, never>
-        Returns: undefined
-      }
-      save_policy_commission_enhanced: {
+      initiate_employee_transfer: {
         Args: {
-          p_agent_commission?: number
-          p_broker_share?: number
-          p_commission_rate?: number
-          p_employee_commission?: number
-          p_grid_id?: string
-          p_insurer_commission: number
-          p_misp_commission?: number
-          p_policy_id: string
-          p_status?: string
+          p_employee_id: string
+          p_from_org_id: string
+          p_group_id: string
+          p_new_ctc?: number
+          p_new_department?: string
+          p_new_designation?: string
+          p_reason: string
+          p_to_org_id: string
+          p_transfer_date: string
+          p_transfer_type?: string
         }
+        Returns: Json
+      }
+      is_group_admin: { Args: never; Returns: boolean }
+      is_shared_employee: { Args: { p_employee_id: string }; Returns: boolean }
+      is_subordinate: {
+        Args: { p_employee_id: string; p_manager_id: string }
         Returns: boolean
       }
-      sync_comprehensive_commissions: {
-        Args: { p_org_id?: string }
+      mark_employee_as_shared: {
+        Args: { p_employee_id: string; p_group_id: string }
+        Returns: Json
+      }
+      mark_overdue_invoices: { Args: never; Returns: number }
+      seed_default_asset_types: {
+        Args: { p_org_id: string }
         Returns: undefined
       }
-      sync_comprehensive_commissions_updated: {
-        Args: { p_org_id?: string }
+      seed_default_leave_types: {
+        Args: { p_org_id: string }
         Returns: undefined
       }
-      sync_enhanced_comprehensive_commissions: {
-        Args: { p_org_id?: string }
+      seed_default_onboarding: {
+        Args: { p_org_id: string }
         Returns: undefined
       }
-      sync_revenue_table: {
-        Args: { p_org_id?: string }
+      seed_employee_leave_balances: {
+        Args: { p_employee_id: string; p_org_id: string; p_year?: number }
         Returns: undefined
       }
-      sync_revenue_table_comprehensive: {
-        Args: { p_org_id?: string }
-        Returns: undefined
-      }
-      sync_revenue_table_with_reporting_managers: {
-        Args: { p_org_id?: string }
-        Returns: undefined
-      }
-      user_has_role_in_any_org: {
-        Args: { check_role: string; user_uuid: string }
-        Returns: boolean
+      setup_new_org: { Args: { p_org_id: string }; Returns: undefined }
+      sync_group_leave_types_to_org: {
+        Args: { p_group_id: string; p_org_id: string }
+        Returns: number
       }
     }
     Enums: {
