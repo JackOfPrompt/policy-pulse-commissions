@@ -52,16 +52,26 @@ export function useCommissionReportFilters() {
       if (sourceError) throw sourceError;
 
       // Process and deduplicate the data
-      const uniqueProductTypes = [...new Set(
-        (productTypesData?.map(item => item.category).filter((value): value is string => typeof value === 'string' && value.length > 0) || [])
+      const productTypeRows = (productTypesData ?? []) as Array<{ category?: string | null }>;
+      const providerRows = (providersData ?? []) as Array<{ provider?: string | null }>;
+      const sourceTypeRows = (sourceTypesData ?? []) as Array<{ source_type?: string | null }>;
+
+      const uniqueProductTypes: string[] = [...new Set(
+        productTypeRows
+          .map((item) => item.category)
+          .filter((value): value is string => typeof value === 'string' && value.length > 0)
       )];
 
-      const uniqueProviders = [...new Set(
-        (providersData?.map(item => item.provider).filter((value): value is string => typeof value === 'string' && value.length > 0) || [])
+      const uniqueProviders: string[] = [...new Set(
+        providerRows
+          .map((item) => item.provider)
+          .filter((value): value is string => typeof value === 'string' && value.length > 0)
       )];
 
-      const uniqueSourceTypes = [...new Set(
-        (sourceTypesData?.map(item => item.source_type).filter((value): value is string => typeof value === 'string' && value.length > 0) || [])
+      const uniqueSourceTypes: string[] = [...new Set(
+        sourceTypeRows
+          .map((item) => item.source_type)
+          .filter((value): value is string => typeof value === 'string' && value.length > 0)
       )];
 
       setFilterOptions({
